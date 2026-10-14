@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<ruleset name="Strict Admin Auto-Logout">
+	<description>WordPress Coding Standards for Strict Admin Auto-Logout &amp; Security Guard.</description>
+
+	<file>.</file>
+
+	<!-- Exclude non-source paths. -->
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<exclude-pattern>/build/*</exclude-pattern>
+	<exclude-pattern>/prototype/*</exclude-pattern>
+	<exclude-pattern>/docs/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<!-- Only scan PHP; keep output focused. -->
+	<rule ref="WordPress-Core"/>
+	<rule ref="WordPress-Docs"/>
+	<rule ref="WordPress-Extra"/>
+
+	<!-- Text domain + prefix enforcement. -->
+	<config name="minimum_supported_wp_version" value="5.8"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="strict-admin-auto-logout"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="saalsg"/>
+				<element value="SAALSG"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

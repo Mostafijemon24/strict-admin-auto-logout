@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strict Admin Auto-Logout & Security Guard — Prototype</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f0f0f1; color: #1e1e1e; -webkit-font-smoothing: antialiased; }
+  input, select, button, textarea { font-family: inherit; }
+  a { color: #2271b1; }
+  @keyframes sg-pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+  @keyframes sg-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sg-slidein { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+
+  .app { min-height: 100vh; display: flex; flex-direction: column; min-width: 0; }
+  .topbar { height: 40px; background: #1d2327; color: #f0f0f1; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; position: sticky; top: 0; z-index: 30; flex-shrink: 0; }
+  .topbar__left { display: flex; align-items: center; gap: 14px; font-size: 13px; }
+  .brand { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+  .lock { width: 16px; height: 18px; border: 2px solid #72aee6; border-radius: 3px 3px 7px 7px; display: inline-block; }
+  .howdy { color: #a7aaad; }
+  .topbar__right { display: flex; align-items: center; gap: 10px; }
+  .proto-label { font-size: 11px; letter-spacing: .04em; color: #a7aaad; text-transform: uppercase; }
+  .demo-switch { display: flex; align-items: center; background: #2c3338; border-radius: 4px; padding: 2px; gap: 2px; }
+  .demo-switch button { background: transparent; border: 0; color: #c3c4c7; padding: 4px 10px; font-size: 12px; border-radius: 3px; cursor: pointer; }
+  .demo-switch button.active { background: #2271b1; color: #fff; }
+
+  .layout { display: flex; flex: 1; min-width: 0; }
+  .sidebar { width: 200px; flex-shrink: 0; background: #1d2327; color: #c3c4c7; font-size: 13px; padding-top: 6px; }
+  .sidebar .fake { padding: 9px 12px; color: #a7aaad; display: flex; align-items: center; gap: 9px; opacity: .55; }
+  .sidebar .fake .ico { width: 16px; height: 16px; border: 1.5px solid currentColor; display: inline-block; }
+  .sidebar .plugin-head { margin-top: 4px; background: #2271b1; color: #fff; padding: 11px 12px; font-weight: 600; display: flex; align-items: center; gap: 9px; }
+  .sidebar .plugin-head .ico { width: 15px; height: 17px; border: 2px solid #fff; border-radius: 3px 3px 8px 8px; display: inline-block; }
+  .sidebar .nav { background: #2c3338; }
+  .sidebar .nav a { display: flex; align-items: center; gap: 9px; padding: 10px 12px 10px 24px; color: #c3c4c7; text-decoration: none; cursor: pointer; }
+  .sidebar .nav a:hover { background: #32373c; color: #72aee6; }
+  .sidebar .nav a.active { color: #72aee6; font-weight: 600; }
+  .sidebar .nav a .bar { width: 3px; height: 14px; background: transparent; border-radius: 2px; }
+  .sidebar .nav a.active .bar { background: #72aee6; }
+
+  .content { flex: 1; min-width: 0; padding: 22px 28px 60px; overflow-x: hidden; }
+  .screen { animation: sg-fade .25s ease; }
+
+  h1.title { margin: 0 0 6px; font-size: 23px; font-weight: 600; }
+  .lead { margin: 0 0 20px; color: #50575e; font-size: 13px; max-width: 760px; }
+  .pageheader { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
+  .status { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #50575e; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .dot.on { background: #46b450; } .dot.off { background: #a7aaad; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .btn { border-radius: 4px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .btn-primary { background: #2271b1; color: #fff; border: 1px solid #135e96; }
+  .btn-primary:hover { background: #135e96; }
+  .btn-secondary { background: #f6f7f7; color: #2271b1; border: 1px solid #2271b1; }
+  .btn-secondary:hover { background: #f0f6fc; }
+  .btn-plain { background: #fff; color: #646970; border: 1px solid #c3c4c7; font-weight: 400; }
+  .btn-plain:hover { border-color: #8c8f94; }
+  .btn-danger { background: #fff; color: #b32d2e; border: 1px solid #b32d2e; }
+  .btn-danger:hover { background: #fcf0f1; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+  .card { background: #fff; border: 1px solid #dcdce0; border-radius: 4px; margin-bottom: 16px; }
+  .card.pad { padding: 18px 20px; }
+  .card__head { padding: 13px 16px; border-bottom: 1px solid #dcdce0; font-weight: 600; font-size: 14px; }
+  .card__title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .muted { color: #646970; font-size: 12px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .metric { background: #fff; border: 1px solid #dcdce0; border-radius: 4px; padding: 15px 16px; }
+  .metric__label { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #787c82; margin-bottom: 8px; }
+  .metric__value { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+  .metric__sub { font-size: 12px; color: #646970; }
+
+  .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+  .attention { background: #fcf9e8; border: 1px solid #f0e6a6; border-left: 4px solid #dba617; border-radius: 4px; padding: 13px 16px; margin-bottom: 18px; }
+  .attention__title { font-weight: 600; font-size: 13px; margin-bottom: 6px; }
+  .attention__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: #50575e; padding: 3px 0; }
+
+  .logrow { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #f0f0f1; }
+  .logrow__desc { font-size: 13px; } .logrow__meta { font-size: 12px; color: #787c82; }
+  .empty { padding: 28px 16px; text-align: center; color: #787c82; font-size: 13px; }
+
+  .kv { padding: 6px 16px 14px; }
+  .kv__row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #f0f0f1; font-size: 13px; }
+  .kv__k { color: #646970; } .kv__v { font-weight: 600; text-align: right; }
+
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; text-transform: uppercase; letter-spacing: .03em; }
+  .badge.info { background: #e5f0f8; color: #0a4b78; }
+  .badge.notice { background: #e8f3e8; color: #1a6b2b; }
+  .badge.warning { background: #fcf3d6; color: #8a6116; }
+  .badge.error { background: #fcebec; color: #8a1f22; }
+
+  .toggle { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+  .switch { position: relative; display: inline-block; width: 40px; height: 22px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .switch .slider { position: absolute; inset: 0; background: #c3c4c7; border-radius: 22px; transition: .2s; }
+  .switch .slider::before { content: ""; position: absolute; height: 16px; width: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; }
+  .switch input:checked + .slider { background: #2271b1; }
+  .switch input:checked + .slider::before { transform: translateX(18px); }
+
+  .presets { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 14px; }
+  .preset { background: #f6f7f7; border: 1px solid #c3c4c7; border-radius: 4px; padding: 7px 14px; font-size: 13px; cursor: pointer; }
+  .preset:hover { border-color: #2271b1; }
+  .preset.active { background: #f0f6fc; border-color: #2271b1; color: #2271b1; font-weight: 600; }
+  .inline { display: flex; align-items: center; gap: 10px; font-size: 13px; margin: 10px 0; }
+  input[type=number], input[type=text], input[type=password], input[type=search], select { padding: 6px 8px; border: 1px solid #8c8f94; border-radius: 4px; font-size: 13px; }
+  input[type=number] { width: 80px; }
+
+  .check { display: flex; align-items: center; gap: 9px; font-size: 13px; padding: 7px 0; cursor: pointer; }
+  .radio { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; padding: 7px 0; cursor: pointer; }
+  .hidden { display: none; }
+  .custom-roles { margin-top: 10px; padding-top: 10px; border-top: 1px solid #f0f0f1; }
+
+  .note { border-radius: 4px; padding: 14px 18px; margin-bottom: 18px; font-size: 13px; line-height: 1.6; }
+  .note.info { background: #f0f6fc; border: 1px solid #c5d9ed; color: #1e3a5f; }
+  .note.danger { background: #fcf0f1; border: 1px solid #f1c3c4; border-left: 4px solid #b32d2e; color: #5a1a1b; }
+
+  .userhead { display: flex; gap: 24px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid #f0f0f1; margin-bottom: 16px; }
+  .userhead__v { font-size: 16px; font-weight: 600; }
+  .label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .validation { font-size: 12px; margin-top: 6px; min-height: 16px; }
+  .validation.ok { color: #1a6b2b; } .validation.err { color: #b32d2e; }
+  .hints { margin: 14px 0 18px; padding-left: 18px; font-size: 12px; color: #646970; line-height: 1.7; }
+  .reauth { background: #f6f7f7; border: 1px solid #dcdce0; border-radius: 4px; padding: 14px; margin-bottom: 16px; max-width: 420px; }
+
+  .logbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .tabs { display: flex; gap: 2px; background: #fff; border: 1px solid #dcdce0; border-radius: 4px; padding: 2px; }
+  .tab { padding: 6px 12px; font-size: 13px; border-radius: 3px; color: #646970; cursor: pointer; border: 0; background: transparent; }
+  .tab.active { background: #2271b1; color: #fff; }
+  table.tbl { width: 100%; border-collapse: collapse; }
+  table.tbl th { text-align: left; background: #f6f7f7; border-bottom: 1px solid #dcdce0; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #787c82; padding: 10px 16px; }
+  table.tbl td { padding: 12px 16px; border-bottom: 1px solid #f0f0f1; font-size: 13px; vertical-align: top; }
+  .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 12px; color: #787c82; }
+
+  .settingrow { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 18px; border-bottom: 1px solid #f6f7f7; }
+  .settingrow.stack { flex-direction: column; align-items: flex-start; }
+  .checkgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 4px 18px; width: 100%; margin-top: 6px; }
+
+  .diagsummary { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .diagsummary__item { background: #fff; border: 1px solid #dcdce0; border-radius: 4px; padding: 10px 16px; display: flex; align-items: center; gap: 9px; font-size: 13px; }
+  .state { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+  .state.pass { background: #46b450; } .state.warning { background: #dba617; } .state.fail { background: #b32d2e; } .state.muted { background: #a7aaad; }
+  .diagrow { display: flex; align-items: flex-start; gap: 14px; padding: 13px 18px; border-bottom: 1px solid #f0f0f1; }
+  .diagrow__label { font-size: 13px; font-weight: 600; } .diagrow__detail { font-size: 12px; color: #646970; }
+  .statebadge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 10px; color: #fff; white-space: nowrap; }
+  .statebadge.pass { background: #46b450; } .statebadge.warning { background: #dba617; } .statebadge.fail { background: #b32d2e; } .statebadge.muted { background: #a7aaad; }
+
+  .submit-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+
+  /* overlays */
+  .overlay { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; padding: 20px; animation: sg-fade .2s ease; }
+  .modal { background: #fff; border-radius: 8px; width: 460px; max-width: 100%; padding: 26px; box-shadow: 0 20px 60px rgba(0,0,0,.3); animation: sg-pop .25s ease; }
+  .modal h2 { margin: 0 0 12px; font-size: 17px; font-weight: 600; }
+  .modal p { margin: 0 0 16px; font-size: 13px; color: #50575e; line-height: 1.6; }
+  .modal__btns { display: flex; gap: 10px; justify-content: flex-end; }
+  .countdown { text-align: center; margin-bottom: 20px; }
+  .countdown__num { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; color: #2271b1; }
+  .countdown__num.urgent { color: #b32d2e; }
+  .countdown__label { font-size: 12px; color: #787c82; }
+  .sim { margin-top: 14px; font-size: 11px; color: #a7aaad; text-align: center; }
+
+  .toast { position: fixed; right: 20px; bottom: 20px; z-index: 90; background: #1e1e1e; color: #fff; padding: 12px 18px; border-radius: 6px; font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,.25); animation: sg-slidein .3s ease; max-width: 340px; display: flex; align-items: center; gap: 10px; }
+
+  .loggedout { position: fixed; inset: 0; z-index: 80; background: #1d2327; display: flex; align-items: center; justify-content: center; padding: 20px; animation: sg-fade .3s ease; }
+  .loggedout .modal { text-align: center; width: 400px; }
+  .loggedout .lockbig { width: 48px; height: 52px; border: 3px solid #2271b1; border-radius: 8px 8px 20px 20px; margin: 0 auto 18px; }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+"use strict";
+
+// ---------- State ----------
+var S = {
+  screen: 'overview',
+  demo: 'configured',
+  s: {},
+  logs: [],
+  logFilter: 'all',
+  logSearch: '',
+  currentUsername: 'siteadmin',
+  newUsername: '',
+  reauthPass: '',
+  confirm: null,     // {type:'reset'|'username'}
+  warning: null,     // {secs, timer}
+  loggedOut: false,
+  toast: null,
+  diagRun: true
+};
+
+var EXISTING = ['siteadmin','editor_jane','author_sam','admin','webmaster'];
+
+function configuredSettings() {
+  return { enabled:true, timeout:15, warn:true, warnInt:2, scope:'admins_editors', customRoles:['author'],
+    multiTab:true, usernameMgmt:true, reauth:true, safeRedirect:true, retention:90, debug:false,
+    logEvents:{policy:true,session:true,username:true,security:true,compat:true}, lastUpdate:'Oct 12, 2026 · 09:41' };
+}
+function freshSettings() {
+  return { enabled:false, timeout:15, warn:true, warnInt:2, scope:'admins', customRoles:[],
+    multiTab:true, usernameMgmt:false, reauth:true, safeRedirect:true, retention:30, debug:false,
+    logEvents:{policy:true,session:true,username:true,security:true,compat:true}, lastUpdate:null };
+}
+function sampleLogs() {
+  return [
+    { time:'Oct 14 · 16:22', sev:'warning', cat:'session', desc:'Session expired due to inactivity', user:'editor_jane', result:'Logged out' },
+    { time:'Oct 14 · 14:08', sev:'info', cat:'session', desc:'Session extended via "Stay logged in"', user:'siteadmin', result:'Confirmed' },
+    { time:'Oct 13 · 11:50', sev:'notice', cat:'username', desc:'Username changed (olduser → siteadmin)', user:'siteadmin', result:'Success' },
+    { time:'Oct 13 · 11:49', sev:'info', cat:'security', desc:'Reauthentication passed for username change', user:'siteadmin', result:'Verified' },
+    { time:'Oct 12 · 09:41', sev:'info', cat:'policy', desc:'Idle timeout changed (30 → 15 minutes)', user:'siteadmin', result:'Saved' },
+    { time:'Oct 12 · 09:40', sev:'info', cat:'policy', desc:'Idle auto-logout policy enabled', user:'siteadmin', result:'Saved' },
+    { time:'Oct 11 · 22:03', sev:'warning', cat:'security', desc:'Settings update blocked — nonce verification failed', user:'unknown', result:'Blocked' },
+    { time:'Oct 10 · 08:15', sev:'warning', cat:'compat', desc:'Persistent object cache detected — review metadata notes', user:'system', result:'Warning' }
+  ];
+}
+
+function applyDemo(demo) {
+  S.demo = demo;
+  S.s = demo === 'configured' ? configuredSettings() : freshSettings();
+  S.logs = demo === 'configured' ? sampleLogs() : [];
+  S.currentUsername = 'siteadmin';
+  S.newUsername = ''; S.reauthPass = '';
+  S.confirm = null; S.loggedOut = false;
+  if (S.warning && S.warning.timer) clearInterval(S.warning.timer);
+  S.warning = null;
+  render();
+}
+
+// ---------- helpers ----------
+function esc(str) { return String(str).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function h(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+function scopeLabel(scope) { return scope==='admins_editors' ? 'Administrators & Editors' : scope==='custom' ? 'Selected roles' : 'Administrators only'; }
+function coveredRoles(s) { if (s.scope==='admins_editors') return 'administrator, editor'; if (s.scope==='custom') return s.customRoles.join(', ')||'administrator'; return 'administrator'; }
+function showToast(msg) { S.toast = msg; render(); clearTimeout(window._tt); window._tt = setTimeout(function(){ S.toast=null; render(); }, 3200); }
+function addLog(entry) { S.logs.unshift(entry); }
+
+// ---------- diagnostics data (simulated but labelled) ----------
+function diagChecks() {
+  var s = S.s;
+  return [
+    { label:'WordPress version', state:'pass', detail:'Running WordPress 6.6 (minimum supported: 5.8).' },
+    { label:'PHP version', state:'pass', detail:'Running PHP 8.2 (minimum supported: 7.4).' },
+    { label:'Plugin version', state:'pass', detail:'Strict Admin Auto-Logout 1.0.0 is active.' },
+    { label:'Session token API', state:'pass', detail:'WP_Session_Tokens is available; per-session activity metadata is supported.' },
+    { label:'Policy configuration', state: s.enabled ? 'pass' : 'muted', detail: s.enabled ? ('Idle timeout '+s.timeout+' minutes; covered roles: '+coveredRoles(s)+'.') : 'Idle auto-logout is currently disabled.' },
+    { label:'Object cache', state: S.demo==='configured' ? 'warning' : 'pass', detail: S.demo==='configured' ? 'A persistent object cache is active. Verify sessions persist across requests.' : 'No external persistent object cache detected.' },
+    { label:'Multisite', state:'pass', detail:'Single-site installation.' },
+    { label:'Authentication integrations', state:'pass', detail:'No custom authentication filters detected.' }
+  ];
+}
+
+// ---------- screens ----------
+function screenOverview() {
+  var s = S.s;
+  var statusText = s.enabled ? 'Idle auto-logout is active' : 'Idle auto-logout is disabled';
+  var warnings = diagChecks().filter(function(c){ return c.state==='warning'||c.state==='fail'; });
+  var attention = warnings.length ? ('<div class="attention"><div class="attention__title">Attention required</div>' +
+    warnings.map(function(w){ return '<div class="attention__row"><span>'+esc(w.label)+' — '+esc(w.detail)+'</span><a data-nav="diagnostics">Review</a></div>'; }).join('') + '</div>') : '';
+
+  var recent = S.logs.slice(0,5);
+  var recentHtml = recent.length ? recent.map(function(l){
+    return '<div class="logrow"><span class="badge '+l.sev+'">'+l.sev+'</span><div><div class="logrow__desc">'+esc(l.desc)+'</div><div class="logrow__meta">'+esc(l.time)+' · '+esc(l.user)+'</div></div></div>';
+  }).join('') : '<div class="empty">No events recorded yet. Enable the idle policy to start logging.</div>';
+
+  var policyRows = [
+    ['Idle timeout', s.timeout+' minutes'],
+    ['Warning interval', s.warn ? s.warnInt+' minutes' : 'Disabled'],
+    ['Policy scope', scopeLabel(s.scope)],
+    ['Multiple-tab coordination', s.multiTab ? 'On' : 'Off'],
+    ['Last configuration update', s.lastUpdate || 'Never']
+  ].map(function(r){ return '<div class="kv__row"><span class="kv__k">'+esc(r[0])+'</span><span class="kv__v">'+esc(r[1])+'</span></div>'; }).join('');
+
+  return '<div class="screen">' +
+    '<div class="pageheader"><div><h1 class="title">Strict Admin Auto-Logout &amp; Security Guard</h1>' +
+      '<div class="status"><span class="dot '+(s.enabled?'on':'off')+'"></span><span>'+esc(statusText)+'</span></div></div>' +
+      '<div class="actions"><button class="btn btn-primary" data-nav="session">Configure Session Security</button>' +
+      '<button class="btn btn-secondary" data-nav="logs">View Activity Logs</button></div></div>' +
+    attention +
+    '<div class="cards">' +
+      metric('Idle timeout', s.timeout+' min', s.enabled?'Enforced server-side':'Policy disabled') +
+      metric('Covered roles', scopeLabel(s.scope), coveredRoles(s)) +
+      metric('Warning before logout', s.warn? s.warnInt+' min':'Off', 'Before deadline') +
+      metric('Username management', s.usernameMgmt?'Available':'Disabled', 'Authorized workflow') +
+    '</div>' +
+    '<div class="grid">' +
+      '<div class="card"><div class="card__head">Recent activity</div>'+recentHtml+'</div>' +
+      '<div class="card"><div class="card__head">Current session policy</div><div class="kv">'+policyRows+'</div></div>' +
+    '</div></div>';
+}
+function metric(label, value, sub) {
+  return '<div class="metric"><div class="metric__label">'+esc(label)+'</div><div class="metric__value">'+esc(value)+'</div><div class="metric__sub">'+esc(sub)+'</div></div>';
+}
+
+function screenSession() {
+  var s = S.s;
+  var presets = [5,10,15,30,60].map(function(p){ return '<button class="preset '+(s.timeout===p?'active':'')+'" data-preset="'+p+'">'+p+' min</button>'; }).join('');
+  var scopes = [
+    ['admins','Administrators only','Recommended default. Only administrator sessions are affected.'],
+    ['admins_editors','Administrators & Editors','Apply the idle policy to administrator and editor sessions.'],
+    ['custom','Selected roles','Choose specific roles below.']
+  ].map(function(o){ return '<label class="radio"><input type="radio" name="scope" value="'+o[0]+'" '+(s.scope===o[0]?'checked':'')+'><span><strong>'+o[1]+'</strong><br><span class="muted">'+o[2]+'</span></span></label>'; }).join('');
+  var roles = ['administrator','editor','author','contributor','subscriber'].map(function(r){
+    return '<label class="check"><input type="checkbox" data-role="'+r+'" '+(s.customRoles.indexOf(r)>=0?'checked':'')+'> '+r+'</label>';
+  }).join('');
+
+  return '<div class="screen">' +
+    '<h1 class="title">Session Security</h1>' +
+    '<p class="lead">Control idle auto-logout. Browser activity updates a timer; the <strong>server</strong> enforces the final inactivity deadline on every protected request.</p>' +
+    '<div class="card pad"><label class="toggle"><span class="switch"><input type="checkbox" id="idle-toggle" '+(s.enabled?'checked':'')+'><span class="slider"></span></span>' +
+      '<span><strong>Idle auto-logout</strong><br><span class="muted">'+(s.enabled?'Enabled — sessions end after inactivity.':'Disabled — no idle logout is enforced.')+'</span></span></label></div>' +
+    '<div class="card pad"><div class="card__title">Idle timeout</div><div class="muted">Recommended default is 15 minutes. Allowed range 5–120 minutes.</div>' +
+      '<div class="presets">'+presets+'</div><div class="inline"><span class="muted">Custom:</span><input type="number" id="timeout-input" min="5" max="120" value="'+s.timeout+'"><span class="muted">minutes</span></div></div>' +
+    '<div class="card pad"><div class="card__title">Warning before logout</div>' +
+      '<label class="check"><input type="checkbox" id="warn-toggle" '+(s.warn?'checked':'')+'> Show a countdown warning before the session ends</label>' +
+      '<div class="inline"><span class="muted">Warning appears</span><select id="warn-int"><option value="1" '+(s.warnInt===1?'selected':'')+'>1 minute</option><option value="2" '+(s.warnInt===2?'selected':'')+'>2 minutes</option><option value="5" '+(s.warnInt===5?'selected':'')+'>5 minutes</option></select><span class="muted">before logout</span></div>' +
+      '<button class="btn btn-secondary" id="preview-warn">Preview warning dialog</button></div>' +
+    '<div class="card pad"><div class="card__title">Covered roles</div>'+scopes+'<div class="custom-roles '+(s.scope==='custom'?'':'hidden')+'" id="custom-roles">'+roles+'</div></div>' +
+    '<div class="note info"><strong>Browser activity vs. server-verified activity.</strong> Keyboard, pointer and navigation reset the on-screen timer, but “Stay logged in” sends an authorized request so the <em>server</em> confirms the session is still valid. A client timer alone can never extend the deadline.</div>' +
+    '<div class="submit-row"><button class="btn btn-primary" id="save-session">Save changes</button><button class="btn btn-plain" id="reset-session">Reset to defaults</button><span class="muted">Changes are simulated in this prototype.</span></div>' +
+    '</div>';
+}
+
+function screenUsername() {
+  var s = S.s;
+  if (!s.usernameMgmt) {
+    return '<div class="screen"><h1 class="title">Username Management</h1><p class="lead">Change a login username through an authorized, confirmed workflow.</p>' +
+      '<div class="note danger">Changing a username is <strong>not</strong> a substitute for a strong password, MFA, or correct permissions.</div>' +
+      '<div class="card pad"><p>Username management is currently disabled.</p><button class="btn btn-secondary" data-nav="settings">Enable in Settings</button></div></div>';
+  }
+  var val = S.newUsername.trim();
+  var validity = usernameValidity(val);
+  var vclass = val==='' ? '' : (validity.ok ? 'ok' : 'err');
+  var reviewDisabled = !(val !== '' && validity.ok);
+  return '<div class="screen"><h1 class="title">Username Management</h1>' +
+    '<p class="lead">Change a login username through an authorized, confirmed workflow. The user ID, roles, capabilities and all content ownership are preserved.</p>' +
+    '<div class="note danger">Changing a username is <strong>not</strong> a substitute for a strong password, MFA, or correct permissions. It is an account-management action, not a brute-force defense.</div>' +
+    '<div class="card pad"><div class="userhead">' +
+      '<div><div class="muted">Current username</div><div class="userhead__v">'+esc(S.currentUsername)+'</div></div>' +
+      '<div><div class="muted">User ID (unchanged)</div><div class="userhead__v">#1</div></div>' +
+      '<div><div class="muted">Role</div><div class="userhead__v">Administrator</div></div></div>' +
+    '<label class="label">New username</label><input type="text" id="new-username" value="'+esc(S.newUsername)+'" placeholder="e.g. secure_admin" style="width:320px;max-width:100%">' +
+    '<div class="validation '+vclass+'">'+ (val===''?'':esc(validity.msg)) +'</div>' +
+    '<ul class="hints"><li>Letters, numbers, spaces, and <code>. - _ @</code> are allowed.</li><li>Must be unique across the site.</li><li>Active sessions for this account will be invalidated after the change.</li></ul>' +
+    '<button class="btn btn-primary" id="review-username" '+(reviewDisabled?'disabled':'')+'>Review change</button></div></div>';
+}
+function usernameValidity(val) {
+  if (val==='') return {ok:false,msg:''};
+  if (!/^[A-Za-z0-9 ._@-]+$/.test(val)) return {ok:false,msg:'Contains characters that are not allowed.'};
+  if (EXISTING.indexOf(val.toLowerCase())>=0) return {ok:false,msg:'That username is already in use.'};
+  if (val.toLowerCase()===S.currentUsername.toLowerCase()) return {ok:false,msg:'The new username matches the current one.'};
+  return {ok:true,msg:'Format looks valid and appears unique. (Verified on the server in live mode.)'};
+}
+
+function screenLogs() {
+  var tabs = [['all','All'],['session','Session'],['username','Username'],['policy','Policy'],['security','Security'],['compat','Compatibility']];
+  var tabHtml = tabs.map(function(t){ return '<button class="tab '+(S.logFilter===t[0]?'active':'')+'" data-filter="'+t[0]+'">'+t[1]+'</button>'; }).join('');
+  var filtered = S.logs.filter(function(l){
+    var okCat = S.logFilter==='all' || l.cat===S.logFilter;
+    var okSearch = S.logSearch==='' || (l.desc+' '+l.user).toLowerCase().indexOf(S.logSearch.toLowerCase())>=0;
+    return okCat && okSearch;
+  });
+  var rows = filtered.length ? filtered.map(function(l){
+    return '<tr><td class="muted">'+esc(l.time)+'</td><td><span class="badge '+l.sev+'">'+l.sev+'</span> '+esc(l.desc)+'</td><td>'+esc(l.user)+'</td><td>'+esc(l.result)+'</td></tr>';
+  }).join('') : '<tr><td colspan="4" class="empty">No events match the current filter.</td></tr>';
+
+  return '<div class="screen"><h1 class="title">Activity Logs</h1>' +
+    '<p class="lead">Security-relevant events. Passwords, cookies and session tokens are never recorded.</p>' +
+    '<div class="logbar"><div class="tabs">'+tabHtml+'</div><input type="search" id="log-search" placeholder="Search events…" value="'+esc(S.logSearch)+'" style="flex:1;min-width:160px"></div>' +
+    '<div class="card"><table class="tbl"><thead><tr><th>Time</th><th>Event</th><th>User</th><th>Result</th></tr></thead><tbody>'+rows+'</tbody></table></div>' +
+    '<div class="pager"><span>Showing '+filtered.length+' of '+S.logs.length+' events · retention '+S.s.retention+' days</span>' +
+    '<span><button class="btn btn-plain" disabled>‹ Prev</button> <button class="btn btn-plain" disabled>Next ›</button></span></div></div>';
+}
+
+function screenSettings() {
+  var s = S.s;
+  function sw(id, on, strong, help) {
+    return '<div class="settingrow"><div><strong>'+strong+'</strong><div class="muted">'+help+'</div></div>' +
+      '<label class="switch"><input type="checkbox" data-setting="'+id+'" '+(on?'checked':'')+'><span class="slider"></span></label></div>';
+  }
+  var events = [['policy','Policy changes'],['session','Session events'],['username','Username changes'],['security','Security events'],['compat','Compatibility warnings']];
+  var evHtml = events.map(function(e){ return '<label class="check"><input type="checkbox" data-event="'+e[0]+'" '+(s.logEvents[e[0]]?'checked':'')+'> '+e[1]+'</label>'; }).join('');
+
+  return '<div class="screen"><h1 class="title">Settings</h1>' +
+    '<p class="lead">All state-changing actions require a capability check and a verified nonce on the server.</p>' +
+    '<div class="card"><div class="card__head">Security</div>' +
+      sw('usernameMgmt', s.usernameMgmt, 'Username management', 'Expose the authorized username-change workflow.') +
+      sw('reauth', s.reauth, 'Require reauthentication', 'Prompt for the admin password before sensitive changes.') +
+      sw('safeRedirect', s.safeRedirect, 'Safe post-login redirect', 'Return to the originating admin page after re-login.') +
+    '</div>' +
+    '<div class="card"><div class="card__head">Logging</div>' +
+      '<div class="settingrow stack"><div><strong>Event types to record</strong></div><div class="checkgrid">'+evHtml+'</div></div>' +
+      '<div class="settingrow"><div><strong>Retention period (days)</strong><div class="muted">Events older than this are purged daily. 1–365.</div></div><input type="number" min="1" max="365" value="'+s.retention+'" data-setting-num="retention"></div>' +
+    '</div>' +
+    '<div class="card"><div class="card__head">Advanced</div>' +
+      sw('debug', s.debug, 'Debug mode', 'Record additional diagnostic detail.') +
+    '</div>' +
+    '<div class="submit-row"><button class="btn btn-primary" id="save-settings">Save settings</button><button class="btn btn-danger" id="reset-settings">Reset all to defaults</button><span class="muted">Debug mode is '+(s.debug?'on':'off')+'.</span></div></div>';
+}
+
+function screenDiagnostics() {
+  var checks = diagChecks();
+  var summary = {pass:0,warning:0,fail:0};
+  checks.forEach(function(c){ if (summary[c.state]!==undefined) summary[c.state]++; });
+  var stateLabel = {pass:'Passed',warning:'Warning',fail:'Failed',muted:'Not checked'};
+  var rows = checks.map(function(c){
+    return '<div class="diagrow"><span class="statebadge '+c.state+'">'+stateLabel[c.state]+'</span><div><div class="diagrow__label">'+esc(c.label)+'</div><div class="diagrow__detail">'+esc(c.detail)+'</div></div></div>';
+  }).join('');
+  return '<div class="screen"><div class="pageheader"><div><h1 class="title">Diagnostics</h1><p class="muted">Environment and compatibility checks for session enforcement.</p></div>' +
+    '<div class="actions"><button class="btn btn-secondary" id="run-diag">Re-run checks</button></div></div>' +
+    '<div class="diagsummary"><div class="diagsummary__item"><span class="state pass"></span><strong>'+summary.pass+'</strong> passed</div>' +
+    '<div class="diagsummary__item"><span class="state warning"></span><strong>'+summary.warning+'</strong> warnings</div>' +
+    '<div class="diagsummary__item"><span class="state fail"></span><strong>'+summary.fail+'</strong> failed</div></div>' +
+    '<div class="card">'+rows+'</div></div>';
+}
+
+// ---------- shell ----------
+function navItems() {
+  return [['overview','Overview'],['session','Session Security'],['username','Username Management'],['logs','Activity Logs'],['settings','Settings'],['diagnostics','Diagnostics']];
+}
+function render() {
+  var screens = { overview:screenOverview, session:screenSession, username:screenUsername, logs:screenLogs, settings:screenSettings, diagnostics:screenDiagnostics };
+  var nav = navItems().map(function(n){ return '<a data-nav="'+n[0]+'" class="'+(S.screen===n[0]?'active':'')+'"><span class="bar"></span>'+n[1]+'</a>'; }).join('');
+
+  var html =
+    '<div class="topbar"><div class="topbar__left"><span class="brand"><span class="lock"></span>securesite.example</span><span class="howdy">Howdy, siteadmin</span></div>' +
+      '<div class="topbar__right"><span class="proto-label">Prototype — simulated data</span>' +
+      '<div class="demo-switch"><button class="'+(S.demo==='fresh'?'active':'')+'" data-demo="fresh">Fresh install</button><button class="'+(S.demo==='configured'?'active':'')+'" data-demo="configured">Configured</button></div></div></div>' +
+    '<div class="layout"><div class="sidebar">' +
+      '<div class="fake"><span class="ico" style="border-radius:2px"></span> Dashboard</div>' +
+      '<div class="fake"><span class="ico"></span> Posts</div>' +
+      '<div class="fake"><span class="ico" style="border-radius:50%"></span> Users</div>' +
+      '<div class="plugin-head"><span class="ico"></span> Security Guard</div>' +
+      '<div class="nav">'+nav+'</div></div>' +
+      '<div class="content">'+screens[S.screen]()+'</div></div>';
+
+  if (S.toast) html += '<div class="toast"><span class="dot on"></span>'+esc(S.toast)+'</div>';
+
+  var app = document.getElementById('app');
+  app.innerHTML = html;
+
+  if (S.warning) renderWarning();
+  if (S.confirm) renderConfirm();
+  if (S.loggedOut) renderLoggedOut();
+
+  bind();
+}
+
+function renderWarning() {
+  var secs = S.warning.secs;
+  var m = Math.floor(secs/60), sec = secs%60;
+  var overlay = h('<div class="overlay"><div class="modal" role="alertdialog">' +
+    '<h2>Session about to expire</h2>' +
+    '<p>You’ve been inactive. For security, you’ll be signed out automatically. Choose “Stay logged in” to send a server-verified activity confirmation.</p>' +
+    '<div class="countdown"><div class="countdown__num '+(secs<=30?'urgent':'')+'">'+m+':'+(sec<10?'0'+sec:sec)+'</div><div class="countdown__label">until automatic logout</div></div>' +
+    '<div class="modal__btns" style="justify-content:stretch"><button class="btn btn-primary" id="stay" style="flex:1">Stay logged in</button><button class="btn btn-plain" id="logout-now">Log out now</button></div>' +
+    '<div class="sim">Simulated — no real session is affected.</div></div></div>');
+  document.getElementById('app').appendChild(overlay);
+  overlay.querySelector('#stay').onclick = function(){ stopWarning(); showToast('Session confirmed via server-verified request (simulated).'); addLog({time:'Just now',sev:'info',cat:'session',desc:'Session extended via "Stay logged in"',user:'siteadmin',result:'Confirmed'}); render(); };
+  overlay.querySelector('#logout-now').onclick = function(){ stopWarning(); S.loggedOut=true; render(); };
+}
+function startWarning() {
+  if (S.warning && S.warning.timer) clearInterval(S.warning.timer);
+  S.warning = { secs: 20, timer: null };
+  render();
+  S.warning.timer = setInterval(function(){
+    S.warning.secs--;
+    if (S.warning.secs <= 0) { stopWarning(); S.loggedOut = true; render(); return; }
+    render();
+  }, 1000);
+}
+function stopWarning() { if (S.warning && S.warning.timer) clearInterval(S.warning.timer); S.warning = null; }
+
+function renderConfirm() {
+  var c = S.confirm;
+  var body, title, cta, needsReauth=false;
+  if (c.type==='reset') { title='Reset to defaults?'; body='This restores the known-safe default configuration: 15-minute timeout, warning on, administrators only. This cannot be undone.'; cta='Reset settings'; }
+  else { title='Confirm username change'; body='The login username will change from <strong>'+esc(S.currentUsername)+'</strong> to <strong>'+esc(S.newUsername.trim())+'</strong>. The user ID (#1), roles, capabilities and all content ownership are preserved. Active sessions for this account will be invalidated.'; cta='Change username'; needsReauth = S.s.reauth; }
+  var reauthHtml = needsReauth ? '<div class="reauth"><label class="label">Confirm your password to continue</label><input type="password" id="reauth" value="'+esc(S.reauthPass)+'" placeholder="Your admin password"><div class="muted" style="margin-top:6px">Reauthentication required for sensitive account changes. (Any value works in this prototype.)</div></div>' : '';
+  var disabled = needsReauth && S.reauthPass.trim()==='' ? 'disabled' : '';
+  var overlay = h('<div class="overlay"><div class="modal"><h2>'+title+'</h2><div style="font-size:13px;color:#50575e;line-height:1.6;margin-bottom:16px">'+body+'</div>'+reauthHtml+'<div class="modal__btns"><button class="btn btn-plain" id="cancel">Cancel</button><button class="btn btn-primary" id="confirm-go" '+disabled+'>'+cta+'</button></div></div></div>');
+  document.getElementById('app').appendChild(overlay);
+  overlay.querySelector('#cancel').onclick = function(){ S.confirm=null; S.reauthPass=''; render(); };
+  var reauthEl = overlay.querySelector('#reauth');
+  if (reauthEl) reauthEl.oninput = function(e){ S.reauthPass = e.target.value; overlay.querySelector('#confirm-go').disabled = e.target.value.trim()===''; };
+  overlay.querySelector('#confirm-go').onclick = function(){
+    if (c.type==='reset') { applyDemo('fresh'); showToast('All settings reset to defaults (simulated).'); }
+    else {
+      var oldN = S.currentUsername, newN = S.newUsername.trim();
+      S.currentUsername = newN; S.newUsername=''; S.reauthPass=''; S.confirm=null;
+      addLog({time:'Just now',sev:'notice',cat:'username',desc:'Username changed ('+oldN+' → '+newN+')',user:newN,result:'Success'});
+      showToast('Username updated to “'+newN+'” (simulated).');
+      render();
+    }
+  };
+}
+
+function renderLoggedOut() {
+  var overlay = h('<div class="loggedout"><div class="modal"><div class="lockbig"></div><h2>Signed out due to inactivity</h2>' +
+    '<p>Your administrative session ended because the idle deadline was reached. The server invalidated the session; a fresh login is required.</p>' +
+    '<button class="btn btn-primary" id="return-dash">Return to login (reset demo)</button><div class="sim">Simulated logout — no real session changed.</div></div></div>');
+  document.getElementById('app').appendChild(overlay);
+  overlay.querySelector('#return-dash').onclick = function(){ applyDemo(S.demo); S.screen='overview'; render(); };
+}
+
+// ---------- events ----------
+function bind() {
+  document.querySelectorAll('[data-nav]').forEach(function(el){ el.onclick = function(){ S.screen = el.getAttribute('data-nav'); render(); }; });
+  document.querySelectorAll('[data-demo]').forEach(function(el){ el.onclick = function(){ applyDemo(el.getAttribute('data-demo')); }; });
+
+  if (S.screen==='session') bindSession();
+  if (S.screen==='username') bindUsername();
+  if (S.screen==='logs') bindLogs();
+  if (S.screen==='settings') bindSettings();
+  if (S.screen==='diagnostics') { var rd=document.getElementById('run-diag'); if (rd) rd.onclick=function(){ showToast('Diagnostics re-run (simulated).'); }; }
+}
+function bindSession() {
+  var it = document.getElementById('idle-toggle'); if (it) it.onchange = function(){ S.s.enabled = it.checked; render(); };
+  document.querySelectorAll('[data-preset]').forEach(function(b){ b.onclick=function(){ S.s.timeout = parseInt(b.getAttribute('data-preset'),10); render(); }; });
+  var ti = document.getElementById('timeout-input'); if (ti) ti.onchange = function(){ var n=parseInt(ti.value,10); if(isNaN(n)) n=15; S.s.timeout=Math.max(5,Math.min(120,n)); render(); };
+  var wt = document.getElementById('warn-toggle'); if (wt) wt.onchange = function(){ S.s.warn = wt.checked; };
+  var wi = document.getElementById('warn-int'); if (wi) wi.onchange = function(){ S.s.warnInt = parseInt(wi.value,10); };
+  document.querySelectorAll('input[name=scope]').forEach(function(r){ r.onchange = function(){ S.s.scope = r.value; render(); }; });
+  document.querySelectorAll('[data-role]').forEach(function(c){ c.onchange = function(){ var role=c.getAttribute('data-role'); if(c.checked){ if(S.s.customRoles.indexOf(role)<0) S.s.customRoles.push(role); } else { S.s.customRoles = S.s.customRoles.filter(function(x){return x!==role;}); } }; });
+  var pw = document.getElementById('preview-warn'); if (pw) pw.onclick = startWarning;
+  var ss = document.getElementById('save-session'); if (ss) ss.onclick = function(){ S.s.lastUpdate='Just now'; addLog({time:'Just now',sev:'info',cat:'policy',desc:'Session policy saved (timeout '+S.s.timeout+'m, '+(S.s.enabled?'enabled':'disabled')+')',user:'siteadmin',result:'Saved'}); showToast('Session policy saved (simulated).'); };
+  var rs = document.getElementById('reset-session'); if (rs) rs.onclick = function(){ S.confirm={type:'reset'}; render(); };
+}
+function bindUsername() {
+  var ni = document.getElementById('new-username'); if (ni) ni.oninput = function(){ S.newUsername = ni.value; var cur=ni.selectionStart; render(); var el=document.getElementById('new-username'); if(el){ el.focus(); try{el.setSelectionRange(cur,cur);}catch(e){} } };
+  var rv = document.getElementById('review-username'); if (rv) rv.onclick = function(){ S.confirm={type:'username'}; render(); };
+}
+function bindLogs() {
+  document.querySelectorAll('[data-filter]').forEach(function(b){ b.onclick=function(){ S.logFilter=b.getAttribute('data-filter'); render(); }; });
+  var ls = document.getElementById('log-search'); if (ls) ls.oninput = function(){ S.logSearch = ls.value; var cur=ls.selectionStart; render(); var el=document.getElementById('log-search'); if(el){ el.focus(); try{el.setSelectionRange(cur,cur);}catch(e){} } };
+}
+function bindSettings() {
+  document.querySelectorAll('[data-setting]').forEach(function(c){ c.onchange=function(){ S.s[c.getAttribute('data-setting')] = c.checked; }; });
+  document.querySelectorAll('[data-event]').forEach(function(c){ c.onchange=function(){ S.s.logEvents[c.getAttribute('data-event')] = c.checked; }; });
+  document.querySelectorAll('[data-setting-num]').forEach(function(i){ i.onchange=function(){ var n=parseInt(i.value,10); if(isNaN(n))n=30; S.s[i.getAttribute('data-setting-num')]=Math.max(1,Math.min(365,n)); }; });
+  var ssv = document.getElementById('save-settings'); if (ssv) ssv.onclick = function(){ showToast('Settings saved (simulated).'); render(); };
+  var rsv = document.getElementById('reset-settings'); if (rsv) rsv.onclick = function(){ S.confirm={type:'reset'}; render(); };
+}
+
+// init
+applyDemo('configured');
+</script>
+</body>
+</html>
