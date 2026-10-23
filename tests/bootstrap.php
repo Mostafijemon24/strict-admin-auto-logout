@@ -2,7 +2,7 @@
 /**
  * PHPUnit bootstrap for the WordPress test suite.
  *
- * @package AdminSessionSecuritySessionIntegrityControl
+ * @package NexusAdminSessionSecuritySessionIntegrityControl
  */
 
 $_tests_dir = getenv( 'WP_TESTS_DIR' );
@@ -28,7 +28,7 @@ require_once $_functions;
  * @return void
  */
 function _saalsg_manually_load_plugin() {
-	require dirname( __DIR__ ) . '/admin-session-security-session-integrity-control.php';
+	require dirname( __DIR__ ) . '/nexus-admin-session-security-session-integrity-control.php';
 }
 tests_add_filter( 'muplugins_loaded', '_saalsg_manually_load_plugin' );
 

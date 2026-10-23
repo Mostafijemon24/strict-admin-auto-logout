@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Admin Session Security & Session Integrity Control
+ * Plugin Name:       Nexus Admin Session Security & Session Integrity Control
  * Description:       Server-enforced idle auto-logout for administrative sessions, plus a safe, authorized administrator username-management workflow with audit logging.
  * Version:           1.0.0
  * Requires at least: 5.8
@@ -9,10 +9,10 @@
  * Author URI:        https://mostafijemon.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       admin-session-security-session-integrity-control
+ * Text Domain:       nexus-admin-session-security-session-integrity-control
  * Domain Path:       /languages
  *
- * @package AdminSessionSecuritySessionIntegrityControl
+ * @package NexusAdminSessionSecuritySessionIntegrityControl
  */
 
 // Prevent direct access.
@@ -49,7 +49,7 @@ if ( ! defined( 'SAALSG_URL' ) ) {
 }
 
 /**
- * Plugin basename, e.g. "admin-session-security-session-integrity-control/admin-session-security-session-integrity-control.php".
+ * Plugin basename, e.g. "nexus-admin-session-security-session-integrity-control/nexus-admin-session-security-session-integrity-control.php".
  */
 if ( ! defined( 'SAALSG_BASENAME' ) ) {
 	define( 'SAALSG_BASENAME', plugin_basename( __FILE__ ) );

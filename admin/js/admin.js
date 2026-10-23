@@ -1,5 +1,5 @@
 /**
- * Admin Session Security & Session Integrity Control - admin screen interactions.
+ * Nexus Admin Session Security & Session Integrity Control - admin screen interactions.
  * Enhancements only; all security decisions happen server-side.
  */
 ( function () {
