@@ -1,6 +1,6 @@
 # Project Blueprint
 
-**Plugin:** Mostafijemon Admin Session Security
+**Plugin:** Admin Session Security & Session Integrity Control
 **Version:** 1.0.0
 **Status:** Implemented (foundation + both modules + prototype + docs). Automated
 tests are written but were **not executed** in this environment (no WordPress test

@@ -2,7 +2,7 @@
 /**
  * Environment and compatibility diagnostics.
  *
- * @package MostafijemonAdminSessionSecurity
+ * @package AdminSessionSecuritySessionIntegrityControl
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -52,37 +52,37 @@ class SAALSG_Diagnostics {
 		// WordPress version.
 		$wp_ok    = version_compare( $wp_version, '5.8', '>=' );
 		$checks[] = $this->check(
-			__( 'WordPress version', 'mostafijemon-admin-session-security' ),
+			__( 'WordPress version', 'admin-session-security-session-integrity-control' ),
 			$wp_ok ? 'pass' : 'warning',
 			/* translators: %s: WordPress version. */
-			sprintf( __( 'Running WordPress %s (minimum supported: 5.8).', 'mostafijemon-admin-session-security' ), $wp_version )
+			sprintf( __( 'Running WordPress %s (minimum supported: 5.8).', 'admin-session-security-session-integrity-control' ), $wp_version )
 		);
 
 		// PHP version.
 		$php_ok   = version_compare( PHP_VERSION, '7.4', '>=' );
 		$checks[] = $this->check(
-			__( 'PHP version', 'mostafijemon-admin-session-security' ),
+			__( 'PHP version', 'admin-session-security-session-integrity-control' ),
 			$php_ok ? 'pass' : 'warning',
 			/* translators: %s: PHP version. */
-			sprintf( __( 'Running PHP %s (minimum supported: 7.4).', 'mostafijemon-admin-session-security' ), PHP_VERSION )
+			sprintf( __( 'Running PHP %s (minimum supported: 7.4).', 'admin-session-security-session-integrity-control' ), PHP_VERSION )
 		);
 
 		// Plugin version.
 		$checks[] = $this->check(
-			__( 'Plugin version', 'mostafijemon-admin-session-security' ),
+			__( 'Plugin version', 'admin-session-security-session-integrity-control' ),
 			'pass',
 			/* translators: %s: plugin version. */
-			sprintf( __( 'Mostafijemon Admin Session Security %s is active.', 'mostafijemon-admin-session-security' ), SAALSG_VERSION )
+			sprintf( __( 'Admin Session Security & Session Integrity Control %s is active.', 'admin-session-security-session-integrity-control' ), SAALSG_VERSION )
 		);
 
 		// Session token API support.
 		$tokens_ok = class_exists( 'WP_Session_Tokens' ) && function_exists( 'wp_get_session_token' );
 		$checks[]  = $this->check(
-			__( 'Session token API', 'mostafijemon-admin-session-security' ),
+			__( 'Session token API', 'admin-session-security-session-integrity-control' ),
 			$tokens_ok ? 'pass' : 'fail',
 			$tokens_ok
-				? __( 'WP_Session_Tokens is available; per-session activity metadata is supported.', 'mostafijemon-admin-session-security' )
-				: __( 'WP_Session_Tokens is unavailable; idle enforcement cannot run.', 'mostafijemon-admin-session-security' )
+				? __( 'WP_Session_Tokens is available; per-session activity metadata is supported.', 'admin-session-security-session-integrity-control' )
+				: __( 'WP_Session_Tokens is unavailable; idle enforcement cannot run.', 'admin-session-security-session-integrity-control' )
 		);
 
 		// Policy configuration validity.
@@ -91,59 +91,59 @@ class SAALSG_Diagnostics {
 		$covered      = $this->policy->covered_roles();
 		$policy_state = ( $timeout_ok && ! empty( $covered ) ) ? 'pass' : 'warning';
 		$checks[]     = $this->check(
-			__( 'Policy configuration', 'mostafijemon-admin-session-security' ),
+			__( 'Policy configuration', 'admin-session-security-session-integrity-control' ),
 			$this->policy->is_enabled() ? $policy_state : 'notchecked',
 			$this->policy->is_enabled()
 				/* translators: 1: timeout minutes, 2: covered roles. */
-				? sprintf( __( 'Idle timeout %1$d minutes; covered roles: %2$s.', 'mostafijemon-admin-session-security' ), $timeout, implode( ', ', $covered ) )
-				: __( 'Idle auto-logout is currently disabled.', 'mostafijemon-admin-session-security' )
+				? sprintf( __( 'Idle timeout %1$d minutes; covered roles: %2$s.', 'admin-session-security-session-integrity-control' ), $timeout, implode( ', ', $covered ) )
+				: __( 'Idle auto-logout is currently disabled.', 'admin-session-security-session-integrity-control' )
 		);
 
 		// Kill switch.
 		if ( SAALSG_DISABLE ) {
 			$checks[] = $this->check(
-				__( 'Recovery kill switch', 'mostafijemon-admin-session-security' ),
+				__( 'Recovery kill switch', 'admin-session-security-session-integrity-control' ),
 				'warning',
-				__( 'SAALSG_DISABLE is defined; idle enforcement is turned off via wp-config.php.', 'mostafijemon-admin-session-security' )
+				__( 'SAALSG_DISABLE is defined; idle enforcement is turned off via wp-config.php.', 'admin-session-security-session-integrity-control' )
 			);
 		}
 
 		// Persistent object cache.
 		$ext_cache = wp_using_ext_object_cache();
 		$checks[]  = $this->check(
-			__( 'Object cache', 'mostafijemon-admin-session-security' ),
+			__( 'Object cache', 'admin-session-security-session-integrity-control' ),
 			$ext_cache ? 'warning' : 'pass',
 			$ext_cache
-				? __( 'A persistent object cache is active. Session metadata relies on user meta; verify sessions persist across requests.', 'mostafijemon-admin-session-security' )
-				: __( 'No external persistent object cache detected.', 'mostafijemon-admin-session-security' )
+				? __( 'A persistent object cache is active. Session metadata relies on user meta; verify sessions persist across requests.', 'admin-session-security-session-integrity-control' )
+				: __( 'No external persistent object cache detected.', 'admin-session-security-session-integrity-control' )
 		);
 
 		// Multisite.
 		$checks[] = $this->check(
-			__( 'Multisite', 'mostafijemon-admin-session-security' ),
+			__( 'Multisite', 'admin-session-security-session-integrity-control' ),
 			is_multisite() ? 'warning' : 'pass',
 			is_multisite()
-				? __( 'Multisite detected. Settings are per-site; verify the policy on each site.', 'mostafijemon-admin-session-security' )
-				: __( 'Single-site installation.', 'mostafijemon-admin-session-security' )
+				? __( 'Multisite detected. Settings are per-site; verify the policy on each site.', 'admin-session-security-session-integrity-control' )
+				: __( 'Single-site installation.', 'admin-session-security-session-integrity-control' )
 		);
 
 		// Detected authentication integrations (best-effort).
 		$auth_filtered = has_filter( 'authenticate' ) || has_filter( 'determine_current_user' );
 		$checks[]      = $this->check(
-			__( 'Authentication integrations', 'mostafijemon-admin-session-security' ),
+			__( 'Authentication integrations', 'admin-session-security-session-integrity-control' ),
 			$auth_filtered ? 'warning' : 'pass',
 			$auth_filtered
-				? __( 'Custom authentication filters are present. Confirm they are compatible with standard session tokens.', 'mostafijemon-admin-session-security' )
-				: __( 'No custom authentication filters detected.', 'mostafijemon-admin-session-security' )
+				? __( 'Custom authentication filters are present. Confirm they are compatible with standard session tokens.', 'admin-session-security-session-integrity-control' )
+				: __( 'No custom authentication filters detected.', 'admin-session-security-session-integrity-control' )
 		);
 
 		// Last session-enforcement note.
 		$unsupported = get_transient( 'saalsg_unsupported_note' );
 		if ( $unsupported ) {
 			$checks[] = $this->check(
-				__( 'Last enforcement note', 'mostafijemon-admin-session-security' ),
+				__( 'Last enforcement note', 'admin-session-security-session-integrity-control' ),
 				'warning',
-				__( 'An unsupported-environment warning was recorded recently. See the Activity Logs.', 'mostafijemon-admin-session-security' )
+				__( 'An unsupported-environment warning was recorded recently. See the Activity Logs.', 'admin-session-security-session-integrity-control' )
 			);
 		}
 

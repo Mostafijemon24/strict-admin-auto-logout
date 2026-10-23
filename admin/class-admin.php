@@ -2,7 +2,7 @@
 /**
  * Admin controller: menu, assets and action routing.
  *
- * @package MostafijemonAdminSessionSecurity
+ * @package AdminSessionSecuritySessionIntegrityControl
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -78,8 +78,8 @@ class SAALSG_Admin {
 		$cap = SAALSG_CAP;
 
 		$this->screen_hooks[] = add_menu_page(
-			__( 'Admin Session Security', 'mostafijemon-admin-session-security' ),
-			__( 'Admin Session Security', 'mostafijemon-admin-session-security' ),
+			__( 'Admin Session Security', 'admin-session-security-session-integrity-control' ),
+			__( 'Admin Session Security', 'admin-session-security-session-integrity-control' ),
 			$cap,
 			self::SLUG,
 			array( $this->pages, 'render_overview' ),
@@ -88,12 +88,12 @@ class SAALSG_Admin {
 		);
 
 		$subpages = array(
-			array( 'saalsg', __( 'Overview', 'mostafijemon-admin-session-security' ), 'render_overview' ),
-			array( 'saalsg-session', __( 'Session Security', 'mostafijemon-admin-session-security' ), 'render_session' ),
-			array( 'saalsg-username', __( 'Username Management', 'mostafijemon-admin-session-security' ), 'render_username' ),
-			array( 'saalsg-logs', __( 'Activity Logs', 'mostafijemon-admin-session-security' ), 'render_logs' ),
-			array( 'saalsg-settings', __( 'Settings', 'mostafijemon-admin-session-security' ), 'render_settings' ),
-			array( 'saalsg-diagnostics', __( 'Diagnostics', 'mostafijemon-admin-session-security' ), 'render_diagnostics' ),
+			array( 'saalsg', __( 'Overview', 'admin-session-security-session-integrity-control' ), 'render_overview' ),
+			array( 'saalsg-session', __( 'Session Security', 'admin-session-security-session-integrity-control' ), 'render_session' ),
+			array( 'saalsg-username', __( 'Username Management', 'admin-session-security-session-integrity-control' ), 'render_username' ),
+			array( 'saalsg-logs', __( 'Activity Logs', 'admin-session-security-session-integrity-control' ), 'render_logs' ),
+			array( 'saalsg-settings', __( 'Settings', 'admin-session-security-session-integrity-control' ), 'render_settings' ),
+			array( 'saalsg-diagnostics', __( 'Diagnostics', 'admin-session-security-session-integrity-control' ), 'render_diagnostics' ),
 		);
 
 		foreach ( $subpages as $sub ) {
