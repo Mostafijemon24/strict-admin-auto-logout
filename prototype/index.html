@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Strict Admin Auto-Logout & Security Guard — Prototype</title>
+<title>Mostafijemon Admin Session Security — Prototype</title>
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
@@ -245,7 +245,7 @@ function diagChecks() {
   return [
     { label:'WordPress version', state:'pass', detail:'Running WordPress 6.6 (minimum supported: 5.8).' },
     { label:'PHP version', state:'pass', detail:'Running PHP 8.2 (minimum supported: 7.4).' },
-    { label:'Plugin version', state:'pass', detail:'Strict Admin Auto-Logout 1.0.0 is active.' },
+    { label:'Plugin version', state:'pass', detail:'Mostafijemon Admin Session Security 1.0.0 is active.' },
     { label:'Session token API', state:'pass', detail:'WP_Session_Tokens is available; per-session activity metadata is supported.' },
     { label:'Policy configuration', state: s.enabled ? 'pass' : 'muted', detail: s.enabled ? ('Idle timeout '+s.timeout+' minutes; covered roles: '+coveredRoles(s)+'.') : 'Idle auto-logout is currently disabled.' },
     { label:'Object cache', state: S.demo==='configured' ? 'warning' : 'pass', detail: S.demo==='configured' ? 'A persistent object cache is active. Verify sessions persist across requests.' : 'No external persistent object cache detected.' },
@@ -276,7 +276,7 @@ function screenOverview() {
   ].map(function(r){ return '<div class="kv__row"><span class="kv__k">'+esc(r[0])+'</span><span class="kv__v">'+esc(r[1])+'</span></div>'; }).join('');
 
   return '<div class="screen">' +
-    '<div class="pageheader"><div><h1 class="title">Strict Admin Auto-Logout &amp; Security Guard</h1>' +
+    '<div class="pageheader"><div><h1 class="title">Mostafijemon Admin Session Security</h1>' +
       '<div class="status"><span class="dot '+(s.enabled?'on':'off')+'"></span><span>'+esc(statusText)+'</span></div></div>' +
       '<div class="actions"><button class="btn btn-primary" data-nav="session">Configure Session Security</button>' +
       '<button class="btn btn-secondary" data-nav="logs">View Activity Logs</button></div></div>' +
@@ -434,7 +434,7 @@ function render() {
       '<div class="fake"><span class="ico" style="border-radius:2px"></span> Dashboard</div>' +
       '<div class="fake"><span class="ico"></span> Posts</div>' +
       '<div class="fake"><span class="ico" style="border-radius:50%"></span> Users</div>' +
-      '<div class="plugin-head"><span class="ico"></span> Security Guard</div>' +
+      '<div class="plugin-head"><span class="ico"></span> Admin Session Security</div>' +
       '<div class="nav">'+nav+'</div></div>' +
       '<div class="content">'+screens[S.screen]()+'</div></div>';
 

@@ -2,7 +2,7 @@
 /**
  * Per-session activity metadata, keyed to the WordPress session token.
  *
- * @package StrictAdminAutoLogout
+ * @package MostafijemonAdminSessionSecurity
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

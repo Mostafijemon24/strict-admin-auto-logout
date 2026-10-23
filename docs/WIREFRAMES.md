@@ -1,11 +1,11 @@
 # Wireframes
 
 Textual wireframes for the six screens, inside the WordPress admin shell (dark top
-bar + sidebar with a "Security Guard" submenu; main content area).
+bar + sidebar with an "Admin Session Security" submenu; main content area).
 
 ## Overview
 ```
-[ H1: Strict Admin Auto-Logout & Security Guard ]   [Configure Session Security][View Activity Logs]
+[ H1: Mostafijemon Admin Session Security ]   [Configure Session Security][View Activity Logs]
 [ ● status: Idle auto-logout active/disabled ]
 [ Attention required (only if diagnostics warn) → Review ]
 [ Metric: Idle timeout ][ Covered roles ][ Warning before logout ][ Username mgmt ]

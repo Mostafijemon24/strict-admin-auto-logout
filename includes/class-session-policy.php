@@ -2,7 +2,7 @@
 /**
  * Session policy helper.
  *
- * @package StrictAdminAutoLogout
+ * @package MostafijemonAdminSessionSecurity
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

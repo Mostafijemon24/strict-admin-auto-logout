@@ -1,5 +1,5 @@
 /**
- * Strict Admin Auto-Logout - admin screen interactions.
+ * Mostafijemon Admin Session Security - admin screen interactions.
  * Enhancements only; all security decisions happen server-side.
  */
 ( function () {

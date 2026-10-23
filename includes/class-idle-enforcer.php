@@ -2,7 +2,7 @@
 /**
  * Idle enforcement orchestration.
  *
- * @package StrictAdminAutoLogout
+ * @package MostafijemonAdminSessionSecurity
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -175,8 +175,8 @@ class SAALSG_Idle_Enforcer {
 				'event'       => 'idle_logout',
 				'user_id'     => $user->ID,
 				'user_label'  => $user->user_login,
-				'description' => __( 'Session expired due to inactivity', 'strict-admin-auto-logout' ),
-				'result'      => __( 'Logged out', 'strict-admin-auto-logout' ),
+				'description' => __( 'Session expired due to inactivity', 'mostafijemon-admin-session-security' ),
+				'result'      => __( 'Logged out', 'mostafijemon-admin-session-security' ),
 			)
 		);
 
@@ -275,8 +275,8 @@ class SAALSG_Idle_Enforcer {
 					'event'       => 'session_extended',
 					'user_id'     => $user->ID,
 					'user_label'  => $user->user_login,
-					'description' => __( 'Session extended via "Stay logged in"', 'strict-admin-auto-logout' ),
-					'result'      => __( 'Confirmed', 'strict-admin-auto-logout' ),
+					'description' => __( 'Session extended via "Stay logged in"', 'mostafijemon-admin-session-security' ),
+					'result'      => __( 'Confirmed', 'mostafijemon-admin-session-security' ),
 				)
 			);
 		}
@@ -369,7 +369,7 @@ class SAALSG_Idle_Enforcer {
 			$this->logout_expired( false );
 			return new WP_Error(
 				'saalsg_idle',
-				__( 'Your administrative session has expired due to inactivity. Please sign in again.', 'strict-admin-auto-logout' ),
+				__( 'Your administrative session has expired due to inactivity. Please sign in again.', 'mostafijemon-admin-session-security' ),
 				array( 'status' => 401 )
 			);
 		}
@@ -386,7 +386,7 @@ class SAALSG_Idle_Enforcer {
 	public function login_message( $message ) {
 		if ( isset( $_GET['saalsg'] ) && 'timeout' === sanitize_key( wp_unslash( $_GET['saalsg'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$notice  = '<p class="message">';
-			$notice .= esc_html__( 'You were signed out due to inactivity. Please log in again to continue.', 'strict-admin-auto-logout' );
+			$notice .= esc_html__( 'You were signed out due to inactivity. Please log in again to continue.', 'mostafijemon-admin-session-security' );
 			$notice .= '</p>';
 			return $notice . $message;
 		}
@@ -410,8 +410,8 @@ class SAALSG_Idle_Enforcer {
 				'event'       => 'session_api_unsupported',
 				'user_id'     => 0,
 				'user_label'  => 'system',
-				'description' => __( 'Session token API unavailable; idle enforcement cannot run in this environment', 'strict-admin-auto-logout' ),
-				'result'      => __( 'Warning', 'strict-admin-auto-logout' ),
+				'description' => __( 'Session token API unavailable; idle enforcement cannot run in this environment', 'mostafijemon-admin-session-security' ),
+				'result'      => __( 'Warning', 'mostafijemon-admin-session-security' ),
 			)
 		);
 	}
@@ -442,12 +442,12 @@ class SAALSG_Idle_Enforcer {
 			'pingThrottle' => 60, // seconds between passive activity pings
 			'pollEvery'    => 30, // seconds between status polls
 			'i18n'       => array(
-				'title'     => __( 'Session about to expire', 'strict-admin-auto-logout' ),
-				'body'      => __( 'You have been inactive. For security, you will be signed out automatically. Choose “Stay logged in” to send a server-verified activity confirmation.', 'strict-admin-auto-logout' ),
-				'until'     => __( 'until automatic logout', 'strict-admin-auto-logout' ),
-				'stay'      => __( 'Stay logged in', 'strict-admin-auto-logout' ),
-				'logout'    => __( 'Log out now', 'strict-admin-auto-logout' ),
-				'expired'   => __( 'Signed out due to inactivity', 'strict-admin-auto-logout' ),
+				'title'     => __( 'Session about to expire', 'mostafijemon-admin-session-security' ),
+				'body'      => __( 'You have been inactive. For security, you will be signed out automatically. Choose “Stay logged in” to send a server-verified activity confirmation.', 'mostafijemon-admin-session-security' ),
+				'until'     => __( 'until automatic logout', 'mostafijemon-admin-session-security' ),
+				'stay'      => __( 'Stay logged in', 'mostafijemon-admin-session-security' ),
+				'logout'    => __( 'Log out now', 'mostafijemon-admin-session-security' ),
+				'expired'   => __( 'Signed out due to inactivity', 'mostafijemon-admin-session-security' ),
 			),
 		);
 	}

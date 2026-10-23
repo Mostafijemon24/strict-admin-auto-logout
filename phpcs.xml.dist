@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="Strict Admin Auto-Logout">
-	<description>WordPress Coding Standards for Strict Admin Auto-Logout &amp; Security Guard.</description>
+<ruleset name="Mostafijemon Admin Session Security">
+	<description>WordPress Coding Standards for Mostafijemon Admin Session Security.</description>
 
 	<file>.</file>
 
@@ -26,7 +26,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="strict-admin-auto-logout"/>
+				<element value="mostafijemon-admin-session-security"/>
 			</property>
 		</properties>
 	</rule>

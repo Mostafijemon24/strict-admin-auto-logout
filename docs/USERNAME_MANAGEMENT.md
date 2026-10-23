@@ -6,7 +6,7 @@ narrowly-scoped prepared update in `SAALSG_Username_Manager`.
 
 ## Workflow
 
-1. Admin opens **Security Guard → Username Management** (must be enabled in
+1. Admin opens **Admin Session Security → Username Management** (must be enabled in
    Settings; capability-gated).
 2. Current username, user ID, and role are shown (ID is explicitly "unchanged").
 3. Admin enters a new username; client-side format hint is shown (server
