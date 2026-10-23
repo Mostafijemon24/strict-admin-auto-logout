@@ -2,7 +2,7 @@
 /**
  * Tests for the username manager.
  *
- * @package MostafijemonAdminSessionSecurity
+ * @package AdminSessionSecuritySessionIntegrityControl
  */
 
 /**

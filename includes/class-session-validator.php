@@ -2,7 +2,7 @@
 /**
  * Authoritative, server-side idle-deadline computation.
  *
- * @package MostafijemonAdminSessionSecurity
+ * @package AdminSessionSecuritySessionIntegrityControl
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

@@ -2,7 +2,7 @@
 /**
  * Session policy helper.
  *
- * @package MostafijemonAdminSessionSecurity
+ * @package AdminSessionSecuritySessionIntegrityControl
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

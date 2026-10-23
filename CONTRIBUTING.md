@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in improving Mostafijemon Admin Session Security.
+Thanks for your interest in improving Admin Session Security & Session Integrity Control.
 
 ## Development setup
 
@@ -18,7 +18,7 @@ composer lint:fix   # phpcbf (auto-fix where possible)
 ```
 
 - Unique prefixes: functions `saalsg_`, constants/classes `SAALSG_` / `SAALSG`.
-- Text domain: `mostafijemon-admin-session-security`.
+- Text domain: `admin-session-security-session-integrity-control`.
 - Guard files with `if ( ! defined( 'ABSPATH' ) ) { exit; }`.
 - Escape on output, sanitize on input, verify nonces and capabilities for every
   state-changing action.

@@ -2,7 +2,7 @@
 /**
  * Administrator username-management service.
  *
- * @package MostafijemonAdminSessionSecurity
+ * @package AdminSessionSecuritySessionIntegrityControl
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -45,34 +45,34 @@ class SAALSG_Username_Manager {
 		$raw = is_string( $raw ) ? trim( $raw ) : '';
 
 		if ( '' === $raw ) {
-			return new WP_Error( 'saalsg_empty', __( 'Please enter a new username.', 'mostafijemon-admin-session-security' ) );
+			return new WP_Error( 'saalsg_empty', __( 'Please enter a new username.', 'admin-session-security-session-integrity-control' ) );
 		}
 
 		$sanitized = sanitize_user( $raw, false );
 
 		if ( '' === $sanitized || $sanitized !== $raw ) {
-			return new WP_Error( 'saalsg_invalid', __( 'The username contains characters that are not allowed.', 'mostafijemon-admin-session-security' ) );
+			return new WP_Error( 'saalsg_invalid', __( 'The username contains characters that are not allowed.', 'admin-session-security-session-integrity-control' ) );
 		}
 
 		if ( ! validate_username( $sanitized ) ) {
-			return new WP_Error( 'saalsg_invalid', __( 'That username is not valid.', 'mostafijemon-admin-session-security' ) );
+			return new WP_Error( 'saalsg_invalid', __( 'That username is not valid.', 'admin-session-security-session-integrity-control' ) );
 		}
 
 		if ( mb_strlen( $sanitized ) > 60 ) {
-			return new WP_Error( 'saalsg_too_long', __( 'Usernames must be 60 characters or fewer.', 'mostafijemon-admin-session-security' ) );
+			return new WP_Error( 'saalsg_too_long', __( 'Usernames must be 60 characters or fewer.', 'admin-session-security-session-integrity-control' ) );
 		}
 
 		$target = get_userdata( $target_user_id );
 		if ( ! $target ) {
-			return new WP_Error( 'saalsg_no_user', __( 'The target user could not be found.', 'mostafijemon-admin-session-security' ) );
+			return new WP_Error( 'saalsg_no_user', __( 'The target user could not be found.', 'admin-session-security-session-integrity-control' ) );
 		}
 
 		if ( strtolower( $sanitized ) === strtolower( $target->user_login ) ) {
-			return new WP_Error( 'saalsg_same', __( 'The new username matches the current one.', 'mostafijemon-admin-session-security' ) );
+			return new WP_Error( 'saalsg_same', __( 'The new username matches the current one.', 'admin-session-security-session-integrity-control' ) );
 		}
 
 		if ( username_exists( $sanitized ) ) {
-			return new WP_Error( 'saalsg_exists', __( 'That username is already in use.', 'mostafijemon-admin-session-security' ) );
+			return new WP_Error( 'saalsg_exists', __( 'That username is already in use.', 'admin-session-security-session-integrity-control' ) );
 		}
 
 		return $sanitized;
@@ -112,18 +112,18 @@ class SAALSG_Username_Manager {
 
 		// Authorization: plugin management capability + core user-edit capability.
 		if ( ! SAALSG_Capabilities::current_user_can_manage() ) {
-			$this->record_blocked( $target_user_id, __( 'Insufficient capability', 'mostafijemon-admin-session-security' ) );
-			return new WP_Error( 'saalsg_forbidden', __( 'You are not allowed to change usernames.', 'mostafijemon-admin-session-security' ) );
+			$this->record_blocked( $target_user_id, __( 'Insufficient capability', 'admin-session-security-session-integrity-control' ) );
+			return new WP_Error( 'saalsg_forbidden', __( 'You are not allowed to change usernames.', 'admin-session-security-session-integrity-control' ) );
 		}
 
 		if ( ! current_user_can( 'edit_user', $target_user_id ) ) {
-			$this->record_blocked( $target_user_id, __( 'Cannot edit target user', 'mostafijemon-admin-session-security' ) );
-			return new WP_Error( 'saalsg_forbidden', __( 'You are not allowed to edit this user.', 'mostafijemon-admin-session-security' ) );
+			$this->record_blocked( $target_user_id, __( 'Cannot edit target user', 'admin-session-security-session-integrity-control' ) );
+			return new WP_Error( 'saalsg_forbidden', __( 'You are not allowed to edit this user.', 'admin-session-security-session-integrity-control' ) );
 		}
 
 		$target = get_userdata( $target_user_id );
 		if ( ! $target ) {
-			return new WP_Error( 'saalsg_no_user', __( 'The target user could not be found.', 'mostafijemon-admin-session-security' ) );
+			return new WP_Error( 'saalsg_no_user', __( 'The target user could not be found.', 'admin-session-security-session-integrity-control' ) );
 		}
 
 		$validation = $this->validate_new_login( $new_login_raw, $target_user_id );
@@ -138,14 +138,14 @@ class SAALSG_Username_Manager {
 			$actor    = wp_get_current_user();
 			$password = isset( $args['reauth_password'] ) ? (string) $args['reauth_password'] : '';
 			if ( ! $this->verify_reauth( $actor, $password ) ) {
-				$this->record_blocked( $target_user_id, __( 'Reauthentication failed', 'mostafijemon-admin-session-security' ) );
-				return new WP_Error( 'saalsg_reauth', __( 'Password confirmation failed. The username was not changed.', 'mostafijemon-admin-session-security' ) );
+				$this->record_blocked( $target_user_id, __( 'Reauthentication failed', 'admin-session-security-session-integrity-control' ) );
+				return new WP_Error( 'saalsg_reauth', __( 'Password confirmation failed. The username was not changed.', 'admin-session-security-session-integrity-control' ) );
 			}
 		}
 
 		// Final uniqueness re-check immediately before the write (reduces races).
 		if ( username_exists( $new_login ) ) {
-			return new WP_Error( 'saalsg_exists', __( 'That username is already in use.', 'mostafijemon-admin-session-security' ) );
+			return new WP_Error( 'saalsg_exists', __( 'That username is already in use.', 'admin-session-security-session-integrity-control' ) );
 		}
 
 		// Narrowly-scoped prepared update: only user_login, only this ID.
@@ -165,11 +165,11 @@ class SAALSG_Username_Manager {
 					'event'       => 'username_change_db_error',
 					'user_id'     => $target_user_id,
 					'user_label'  => $old_login,
-					'description' => __( 'Database error while changing username', 'mostafijemon-admin-session-security' ),
-					'result'      => __( 'Failed', 'mostafijemon-admin-session-security' ),
+					'description' => __( 'Database error while changing username', 'admin-session-security-session-integrity-control' ),
+					'result'      => __( 'Failed', 'admin-session-security-session-integrity-control' ),
 				)
 			);
-			return new WP_Error( 'saalsg_db', __( 'A database error prevented the change. No changes were made.', 'mostafijemon-admin-session-security' ) );
+			return new WP_Error( 'saalsg_db', __( 'A database error prevented the change. No changes were made.', 'admin-session-security-session-integrity-control' ) );
 		}
 
 		clean_user_cache( $target_user_id );
@@ -184,11 +184,11 @@ class SAALSG_Username_Manager {
 					'event'       => 'username_change_verify_failed',
 					'user_id'     => $target_user_id,
 					'user_label'  => $old_login,
-					'description' => __( 'Username change could not be verified after writing', 'mostafijemon-admin-session-security' ),
-					'result'      => __( 'Failed', 'mostafijemon-admin-session-security' ),
+					'description' => __( 'Username change could not be verified after writing', 'admin-session-security-session-integrity-control' ),
+					'result'      => __( 'Failed', 'admin-session-security-session-integrity-control' ),
 				)
 			);
-			return new WP_Error( 'saalsg_verify', __( 'The change could not be verified. Please check the user account.', 'mostafijemon-admin-session-security' ) );
+			return new WP_Error( 'saalsg_verify', __( 'The change could not be verified. Please check the user account.', 'admin-session-security-session-integrity-control' ) );
 		}
 
 		$self_change = ( $target_user_id === get_current_user_id() );
@@ -202,8 +202,8 @@ class SAALSG_Username_Manager {
 				'user_id'     => $target_user_id,
 				'user_label'  => $new_login,
 				/* translators: 1: old username, 2: new username. */
-				'description' => sprintf( __( 'Username changed (%1$s → %2$s)', 'mostafijemon-admin-session-security' ), $old_login, $new_login ),
-				'result'      => __( 'Success', 'mostafijemon-admin-session-security' ),
+				'description' => sprintf( __( 'Username changed (%1$s → %2$s)', 'admin-session-security-session-integrity-control' ), $old_login, $new_login ),
+				'result'      => __( 'Success', 'admin-session-security-session-integrity-control' ),
 			)
 		);
 
@@ -260,8 +260,8 @@ class SAALSG_Username_Manager {
 				'user_id'     => $actor ? $actor->ID : 0,
 				'user_label'  => $actor && $actor->ID ? $actor->user_login : 'unknown',
 				/* translators: %s: reason the change was blocked. */
-				'description' => sprintf( __( 'Username change blocked — %s', 'mostafijemon-admin-session-security' ), $reason ),
-				'result'      => __( 'Blocked', 'mostafijemon-admin-session-security' ),
+				'description' => sprintf( __( 'Username change blocked — %s', 'admin-session-security-session-integrity-control' ), $reason ),
+				'result'      => __( 'Blocked', 'admin-session-security-session-integrity-control' ),
 			)
 		);
 	}

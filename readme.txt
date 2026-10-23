@@ -1,4 +1,4 @@
-=== Mostafijemon Admin Session Security ===
+=== Admin Session Security & Session Integrity Control ===
 Contributors: mostafijemon
 Tags: security, admin, session, auto-logout, inactivity
 Requires at least: 5.8
@@ -12,7 +12,7 @@ Server-enforced idle auto-logout for admin sessions, plus a safe, authorized adm
 
 == Description ==
 
-Mostafijemon Admin Session Security reduces the risk of unattended
+Admin Session Security & Session Integrity Control reduces the risk of unattended
 administrative sessions. It has two independent modules.
 
 **Idle Auto-Logout**
@@ -42,7 +42,7 @@ exposes session data in HTML, JavaScript, logs, or REST responses.
 
 == Installation ==
 
-1. Upload the plugin to `/wp-content/plugins/mostafijemon-admin-session-security/`.
+1. Upload the plugin to `/wp-content/plugins/admin-session-security-session-integrity-control/`.
 2. Activate it through the Plugins screen.
 3. Visit Admin Session Security → Session Security to configure the idle policy.
 

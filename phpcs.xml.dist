@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="Mostafijemon Admin Session Security">
-	<description>WordPress Coding Standards for Mostafijemon Admin Session Security.</description>
+<ruleset name="Admin Session Security &amp; Session Integrity Control">
+	<description>WordPress Coding Standards for Admin Session Security &amp; Session Integrity Control.</description>
 
 	<file>.</file>
 
@@ -26,7 +26,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="mostafijemon-admin-session-security"/>
+				<element value="admin-session-security-session-integrity-control"/>
 			</property>
 		</properties>
 	</rule>
