@@ -105,8 +105,8 @@ class SAALSG_Admin_Actions {
 				'severity'    => 'info',
 				'event'       => 'policy_saved',
 				'user_id'     => get_current_user_id(),
-				/* translators: 1: timeout minutes, 2: enabled/disabled. */
 				'description' => sprintf(
+					/* translators: 1: timeout minutes, 2: enabled/disabled. */
 					__( 'Session policy saved (timeout %1$d minutes, %2$s)', 'nexus-admin-session-security-session-integrity-control' ),
 					(int) $stored['timeout'],
 					$stored['enabled'] ? __( 'enabled', 'nexus-admin-session-security-session-integrity-control' ) : __( 'disabled', 'nexus-admin-session-security-session-integrity-control' )
