@@ -2,7 +2,7 @@
 /**
  * Admin form/action handling (admin-post endpoints).
  *
- * @package AdminSessionSecuritySessionIntegrityControl
+ * @package NexusAdminSessionSecuritySessionIntegrityControl
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -52,7 +52,7 @@ class SAALSG_Admin_Actions {
 	 */
 	private function authorize( $action, $field = '_wpnonce' ) {
 		if ( ! SAALSG_Capabilities::current_user_can_manage() ) {
-			wp_die( esc_html__( 'You are not allowed to perform this action.', 'admin-session-security-session-integrity-control' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to perform this action.', 'nexus-admin-session-security-session-integrity-control' ), 403 );
 		}
 		check_admin_referer( $action, $field );
 	}
@@ -107,11 +107,11 @@ class SAALSG_Admin_Actions {
 				'user_id'     => get_current_user_id(),
 				/* translators: 1: timeout minutes, 2: enabled/disabled. */
 				'description' => sprintf(
-					__( 'Session policy saved (timeout %1$d minutes, %2$s)', 'admin-session-security-session-integrity-control' ),
+					__( 'Session policy saved (timeout %1$d minutes, %2$s)', 'nexus-admin-session-security-session-integrity-control' ),
 					(int) $stored['timeout'],
-					$stored['enabled'] ? __( 'enabled', 'admin-session-security-session-integrity-control' ) : __( 'disabled', 'admin-session-security-session-integrity-control' )
+					$stored['enabled'] ? __( 'enabled', 'nexus-admin-session-security-session-integrity-control' ) : __( 'disabled', 'nexus-admin-session-security-session-integrity-control' )
 				),
-				'result'      => __( 'Saved', 'admin-session-security-session-integrity-control' ),
+				'result'      => __( 'Saved', 'nexus-admin-session-security-session-integrity-control' ),
 			)
 		);
 
@@ -156,8 +156,8 @@ class SAALSG_Admin_Actions {
 				'severity'    => 'notice',
 				'event'       => 'reset_defaults',
 				'user_id'     => get_current_user_id(),
-				'description' => __( 'All settings reset to defaults', 'admin-session-security-session-integrity-control' ),
-				'result'      => __( 'Reset', 'admin-session-security-session-integrity-control' ),
+				'description' => __( 'All settings reset to defaults', 'nexus-admin-session-security-session-integrity-control' ),
+				'result'      => __( 'Reset', 'nexus-admin-session-security-session-integrity-control' ),
 			)
 		);
 
@@ -228,11 +228,11 @@ class SAALSG_Admin_Actions {
 		$msg    = isset( $_GET['saalsg_msg'] ) ? sanitize_text_field( rawurldecode( wp_unslash( $_GET['saalsg_msg'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 		$map = array(
-			'session_saved'  => array( 'success', __( 'Session policy saved.', 'admin-session-security-session-integrity-control' ) ),
-			'settings_saved' => array( 'success', __( 'Settings saved.', 'admin-session-security-session-integrity-control' ) ),
-			'reset_done'     => array( 'success', __( 'All settings were reset to defaults.', 'admin-session-security-session-integrity-control' ) ),
-			'username_ok'    => array( 'success', __( 'Username updated successfully.', 'admin-session-security-session-integrity-control' ) ),
-			'username_error' => array( 'error', __( 'Username change failed.', 'admin-session-security-session-integrity-control' ) ),
+			'session_saved'  => array( 'success', __( 'Session policy saved.', 'nexus-admin-session-security-session-integrity-control' ) ),
+			'settings_saved' => array( 'success', __( 'Settings saved.', 'nexus-admin-session-security-session-integrity-control' ) ),
+			'reset_done'     => array( 'success', __( 'All settings were reset to defaults.', 'nexus-admin-session-security-session-integrity-control' ) ),
+			'username_ok'    => array( 'success', __( 'Username updated successfully.', 'nexus-admin-session-security-session-integrity-control' ) ),
+			'username_error' => array( 'error', __( 'Username change failed.', 'nexus-admin-session-security-session-integrity-control' ) ),
 		);
 
 		if ( ! isset( $map[ $notice ] ) ) {
@@ -244,7 +244,7 @@ class SAALSG_Admin_Actions {
 
 		if ( 'username_ok' === $notice && '' !== $msg ) {
 			/* translators: %s: new username. */
-			$text = sprintf( __( 'Username updated successfully to “%s”.', 'admin-session-security-session-integrity-control' ), $msg );
+			$text = sprintf( __( 'Username updated successfully to “%s”.', 'nexus-admin-session-security-session-integrity-control' ), $msg );
 		} elseif ( 'username_error' === $notice && '' !== $msg ) {
 			$text = $msg;
 		}

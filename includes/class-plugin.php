@@ -2,7 +2,7 @@
 /**
  * Main plugin bootstrapper.
  *
- * @package AdminSessionSecuritySessionIntegrityControl
+ * @package NexusAdminSessionSecuritySessionIntegrityControl
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -154,7 +154,7 @@ final class SAALSG_Plugin {
 	 */
 	public function load_textdomain() {
 		load_plugin_textdomain(
-			'admin-session-security-session-integrity-control',
+			'nexus-admin-session-security-session-integrity-control',
 			false,
 			dirname( SAALSG_BASENAME ) . '/languages'
 		);

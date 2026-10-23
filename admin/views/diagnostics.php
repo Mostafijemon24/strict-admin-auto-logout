@@ -2,7 +2,7 @@
 /**
  * Diagnostics screen view.
  *
- * @package AdminSessionSecuritySessionIntegrityControl
+ * @package NexusAdminSessionSecuritySessionIntegrityControl
  *
  * @var array $data    View data.
  * @var array $checks  Diagnostic checks.
@@ -19,18 +19,18 @@ $summary = $data['summary'];
 <div class="wrap saalsg">
 	<div class="saalsg-pageheader">
 		<div>
-			<h1 class="saalsg-h1"><?php esc_html_e( 'Diagnostics', 'admin-session-security-session-integrity-control' ); ?></h1>
-			<p class="saalsg-subtle"><?php esc_html_e( 'Environment and compatibility checks for session enforcement.', 'admin-session-security-session-integrity-control' ); ?></p>
+			<h1 class="saalsg-h1"><?php esc_html_e( 'Diagnostics', 'nexus-admin-session-security-session-integrity-control' ); ?></h1>
+			<p class="saalsg-subtle"><?php esc_html_e( 'Environment and compatibility checks for session enforcement.', 'nexus-admin-session-security-session-integrity-control' ); ?></p>
 		</div>
 		<div class="saalsg-actions">
-			<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=saalsg-diagnostics' ) ); ?>"><?php esc_html_e( 'Re-run checks', 'admin-session-security-session-integrity-control' ); ?></a>
+			<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=saalsg-diagnostics' ) ); ?>"><?php esc_html_e( 'Re-run checks', 'nexus-admin-session-security-session-integrity-control' ); ?></a>
 		</div>
 	</div>
 
 	<div class="saalsg-diagsummary">
-		<div class="saalsg-diagsummary__item"><span class="saalsg-state saalsg-state--pass"></span><strong><?php echo esc_html( $summary['pass'] ); ?></strong> <?php esc_html_e( 'passed', 'admin-session-security-session-integrity-control' ); ?></div>
-		<div class="saalsg-diagsummary__item"><span class="saalsg-state saalsg-state--warning"></span><strong><?php echo esc_html( $summary['warning'] ); ?></strong> <?php esc_html_e( 'warnings', 'admin-session-security-session-integrity-control' ); ?></div>
-		<div class="saalsg-diagsummary__item"><span class="saalsg-state saalsg-state--fail"></span><strong><?php echo esc_html( $summary['fail'] ); ?></strong> <?php esc_html_e( 'failed', 'admin-session-security-session-integrity-control' ); ?></div>
+		<div class="saalsg-diagsummary__item"><span class="saalsg-state saalsg-state--pass"></span><strong><?php echo esc_html( $summary['pass'] ); ?></strong> <?php esc_html_e( 'passed', 'nexus-admin-session-security-session-integrity-control' ); ?></div>
+		<div class="saalsg-diagsummary__item"><span class="saalsg-state saalsg-state--warning"></span><strong><?php echo esc_html( $summary['warning'] ); ?></strong> <?php esc_html_e( 'warnings', 'nexus-admin-session-security-session-integrity-control' ); ?></div>
+		<div class="saalsg-diagsummary__item"><span class="saalsg-state saalsg-state--fail"></span><strong><?php echo esc_html( $summary['fail'] ); ?></strong> <?php esc_html_e( 'failed', 'nexus-admin-session-security-session-integrity-control' ); ?></div>
 	</div>
 
 	<div class="saalsg-card">

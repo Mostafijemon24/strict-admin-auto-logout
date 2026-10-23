@@ -2,7 +2,7 @@
 /**
  * Authoritative, server-side idle-deadline computation.
  *
- * @package AdminSessionSecuritySessionIntegrityControl
+ * @package NexusAdminSessionSecuritySessionIntegrityControl
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

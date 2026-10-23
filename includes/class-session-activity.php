@@ -2,7 +2,7 @@
 /**
  * Per-session activity metadata, keyed to the WordPress session token.
  *
- * @package AdminSessionSecuritySessionIntegrityControl
+ * @package NexusAdminSessionSecuritySessionIntegrityControl
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
