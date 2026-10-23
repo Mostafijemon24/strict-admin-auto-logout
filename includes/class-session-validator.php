@@ -2,7 +2,7 @@
 /**
  * Authoritative, server-side idle-deadline computation.
  *
- * @package StrictAdminAutoLogout
+ * @package MostafijemonAdminSessionSecurity
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

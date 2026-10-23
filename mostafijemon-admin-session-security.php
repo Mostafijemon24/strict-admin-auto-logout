@@ -1,19 +1,18 @@
 <?php
 /**
- * Plugin Name:       Strict Admin Auto-Logout & Security Guard
- * Plugin URI:        https://github.com/example/strict-admin-auto-logout
+ * Plugin Name:       Mostafijemon Admin Session Security
  * Description:       Server-enforced idle auto-logout for administrative sessions, plus a safe, authorized administrator username-management workflow with audit logging.
  * Version:           1.0.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
- * Author:            Security Guard
- * Author URI:        https://github.com/example
+ * Author:            Mostafij Emon
+ * Author URI:        https://mostafijemon.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       strict-admin-auto-logout
+ * Text Domain:       mostafijemon-admin-session-security
  * Domain Path:       /languages
  *
- * @package StrictAdminAutoLogout
+ * @package MostafijemonAdminSessionSecurity
  */
 
 // Prevent direct access.
@@ -50,7 +49,7 @@ if ( ! defined( 'SAALSG_URL' ) ) {
 }
 
 /**
- * Plugin basename, e.g. "strict-admin-auto-logout/strict-admin-auto-logout.php".
+ * Plugin basename, e.g. "mostafijemon-admin-session-security/mostafijemon-admin-session-security.php".
  */
 if ( ! defined( 'SAALSG_BASENAME' ) ) {
 	define( 'SAALSG_BASENAME', plugin_basename( __FILE__ ) );

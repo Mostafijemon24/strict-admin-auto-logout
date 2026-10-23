@@ -2,7 +2,7 @@
 /**
  * Settings storage, defaults, validation and Settings API registration.
  *
- * @package StrictAdminAutoLogout
+ * @package MostafijemonAdminSessionSecurity
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

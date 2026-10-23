@@ -2,7 +2,7 @@
 /**
  * Main plugin bootstrapper.
  *
- * @package StrictAdminAutoLogout
+ * @package MostafijemonAdminSessionSecurity
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -154,7 +154,7 @@ final class SAALSG_Plugin {
 	 */
 	public function load_textdomain() {
 		load_plugin_textdomain(
-			'strict-admin-auto-logout',
+			'mostafijemon-admin-session-security',
 			false,
 			dirname( SAALSG_BASENAME ) . '/languages'
 		);

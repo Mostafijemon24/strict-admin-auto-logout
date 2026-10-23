@@ -1,8 +1,8 @@
-=== Strict Admin Auto-Logout & Security Guard ===
-Contributors: securityguard
+=== Mostafijemon Admin Session Security ===
+Contributors: mostafijemon
 Tags: security, admin, session, auto-logout, inactivity
 Requires at least: 5.8
-Tested up to: 6.6
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
@@ -12,10 +12,10 @@ Server-enforced idle auto-logout for admin sessions, plus a safe, authorized adm
 
 == Description ==
 
-Strict Admin Auto-Logout & Security Guard reduces the risk of unattended
+Mostafijemon Admin Session Security reduces the risk of unattended
 administrative sessions. It has two independent modules.
 
-**Strict Admin Auto-Logout**
+**Idle Auto-Logout**
 
 * Configurable idle timeout (5–120 minutes, default 15).
 * The idle deadline is enforced on the **server** for every protected request —
@@ -42,9 +42,9 @@ exposes session data in HTML, JavaScript, logs, or REST responses.
 
 == Installation ==
 
-1. Upload the plugin to `/wp-content/plugins/strict-admin-auto-logout/`.
+1. Upload the plugin to `/wp-content/plugins/mostafijemon-admin-session-security/`.
 2. Activate it through the Plugins screen.
-3. Visit Security Guard → Session Security to configure the idle policy.
+3. Visit Admin Session Security → Session Security to configure the idle policy.
 
 If you ever lock yourself out through a misconfiguration, add
 `define( 'SAALSG_DISABLE', true );` to wp-config.php, fix the policy, then remove it.

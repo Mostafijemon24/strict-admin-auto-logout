@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in improving Strict Admin Auto-Logout & Security Guard.
+Thanks for your interest in improving Mostafijemon Admin Session Security.
 
 ## Development setup
 
@@ -18,7 +18,7 @@ composer lint:fix   # phpcbf (auto-fix where possible)
 ```
 
 - Unique prefixes: functions `saalsg_`, constants/classes `SAALSG_` / `SAALSG`.
-- Text domain: `strict-admin-auto-logout`.
+- Text domain: `mostafijemon-admin-session-security`.
 - Guard files with `if ( ! defined( 'ABSPATH' ) ) { exit; }`.
 - Escape on output, sanitize on input, verify nonces and capabilities for every
   state-changing action.
