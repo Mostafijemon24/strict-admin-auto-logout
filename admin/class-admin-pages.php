@@ -2,7 +2,7 @@
 /**
  * Admin page renderers.
  *
- * @package StrictAdminAutoLogout
+ * @package MostafijemonAdminSessionSecurity
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -37,7 +37,7 @@ class SAALSG_Admin_Pages {
 	 */
 	private function guard() {
 		if ( ! SAALSG_Capabilities::current_user_can_manage() ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'strict-admin-auto-logout' ), 403 );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'mostafijemon-admin-session-security' ), 403 );
 		}
 	}
 
@@ -66,12 +66,12 @@ class SAALSG_Admin_Pages {
 	private function scope_label( $scope ) {
 		switch ( $scope ) {
 			case 'admins_editors':
-				return __( 'Administrators & Editors', 'strict-admin-auto-logout' );
+				return __( 'Administrators & Editors', 'mostafijemon-admin-session-security' );
 			case 'custom':
-				return __( 'Selected roles', 'strict-admin-auto-logout' );
+				return __( 'Selected roles', 'mostafijemon-admin-session-security' );
 			case 'admins':
 			default:
-				return __( 'Administrators only', 'strict-admin-auto-logout' );
+				return __( 'Administrators only', 'mostafijemon-admin-session-security' );
 		}
 	}
 
@@ -100,14 +100,14 @@ class SAALSG_Admin_Pages {
 	public function sev_label( $severity ) {
 		switch ( $severity ) {
 			case 'warning':
-				return __( 'Warning', 'strict-admin-auto-logout' );
+				return __( 'Warning', 'mostafijemon-admin-session-security' );
 			case 'error':
-				return __( 'Error', 'strict-admin-auto-logout' );
+				return __( 'Error', 'mostafijemon-admin-session-security' );
 			case 'notice':
-				return __( 'Notice', 'strict-admin-auto-logout' );
+				return __( 'Notice', 'mostafijemon-admin-session-security' );
 			case 'info':
 			default:
-				return __( 'Info', 'strict-admin-auto-logout' );
+				return __( 'Info', 'mostafijemon-admin-session-security' );
 		}
 	}
 
@@ -137,16 +137,16 @@ class SAALSG_Admin_Pages {
 	public function state_label( $state ) {
 		switch ( $state ) {
 			case 'pass':
-				return __( 'Passed', 'strict-admin-auto-logout' );
+				return __( 'Passed', 'mostafijemon-admin-session-security' );
 			case 'warning':
-				return __( 'Warning', 'strict-admin-auto-logout' );
+				return __( 'Warning', 'mostafijemon-admin-session-security' );
 			case 'fail':
-				return __( 'Failed', 'strict-admin-auto-logout' );
+				return __( 'Failed', 'mostafijemon-admin-session-security' );
 			case 'unsupported':
-				return __( 'Unsupported', 'strict-admin-auto-logout' );
+				return __( 'Unsupported', 'mostafijemon-admin-session-security' );
 			case 'notchecked':
 			default:
-				return __( 'Not checked', 'strict-admin-auto-logout' );
+				return __( 'Not checked', 'mostafijemon-admin-session-security' );
 		}
 	}
 

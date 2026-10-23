@@ -7,7 +7,7 @@ singleton bootstrapper. Admin UI code is isolated under `admin/` and loaded only
 in admin context.
 
 ```
-strict-admin-auto-logout.php      Entry point: constants, lifecycle hooks, boot.
+mostafijemon-admin-session-security.php      Entry point: constants, lifecycle hooks, boot.
 includes/
   class-plugin.php                Singleton; wires modules; registers hooks.
   class-activator.php             Capabilities, default options, log table, cron.

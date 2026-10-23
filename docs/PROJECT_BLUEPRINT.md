@@ -1,6 +1,6 @@
 # Project Blueprint
 
-**Plugin:** Strict Admin Auto-Logout & Security Guard
+**Plugin:** Mostafijemon Admin Session Security
 **Version:** 1.0.0
 **Status:** Implemented (foundation + both modules + prototype + docs). Automated
 tests are written but were **not executed** in this environment (no WordPress test
@@ -16,7 +16,7 @@ authentication or weakening it.
 
 | Module | Status | Notes |
 | ------ | ------ | ----- |
-| A. Strict Admin Auto-Logout | Implemented | Server-enforced via `WP_Session_Tokens`; admin/AJAX/Heartbeat/REST coverage. |
+| A. Idle Auto-Logout | Implemented | Server-enforced via `WP_Session_Tokens`; admin/AJAX/Heartbeat/REST coverage. |
 | B. Administrator Username Management | Implemented | Authorized workflow, reauth, prepared update, verification, session invalidation, audit log. |
 | Security Dashboard (6 screens) | Implemented | Overview, Session Security, Username Management, Activity Logs, Settings, Diagnostics. |
 | Clickable prototype | Implemented | `prototype/index.html`, framework-free, all screens + modals, demo switch. |

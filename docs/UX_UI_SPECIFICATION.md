@@ -2,7 +2,7 @@
 
 ## Navigation
 
-Top-level admin menu **Security Guard** (shield icon) with submenus: Overview,
+Top-level admin menu **Admin Session Security** (shield icon) with submenus: Overview,
 Session Security, Username Management, Activity Logs, Settings, Diagnostics. The UI
 uses the native WordPress admin shell; it is not a standalone SaaS layout.
 

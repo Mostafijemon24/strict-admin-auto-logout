@@ -1,9 +1,9 @@
-# Strict Admin Auto-Logout & Security Guard
+# Mostafijemon Admin Session Security
 
 A lightweight, dependency-free WordPress plugin that reduces the risk of
 unattended administrative sessions. It has two independent modules:
 
-- **Strict Admin Auto-Logout** — server-enforced idle logout for selected roles,
+- **Idle Auto-Logout** — server-enforced idle logout for selected roles,
   with a lightweight browser activity detector and an accessible warning dialog.
 - **Administrator Username Management** — a safe, authorized, audited workflow for
   changing a user's login name while preserving the account completely.
@@ -49,9 +49,9 @@ exposes session data in HTML, JavaScript, logs, or REST responses.
 
 ## Installation
 
-1. Copy this plugin folder into `wp-content/plugins/strict-admin-auto-logout/`.
-2. Activate **Strict Admin Auto-Logout & Security Guard** from **Plugins**.
-3. Open **Security Guard → Session Security**, enable idle logout, choose a
+1. Copy this plugin folder into `wp-content/plugins/mostafijemon-admin-session-security/`.
+2. Activate **Mostafijemon Admin Session Security** from **Plugins**.
+3. Open **Admin Session Security → Session Security**, enable idle logout, choose a
    timeout and role scope, and save.
 
 ## Recovery / anti-lockout

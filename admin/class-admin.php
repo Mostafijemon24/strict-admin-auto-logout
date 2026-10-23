@@ -2,7 +2,7 @@
 /**
  * Admin controller: menu, assets and action routing.
  *
- * @package StrictAdminAutoLogout
+ * @package MostafijemonAdminSessionSecurity
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -78,8 +78,8 @@ class SAALSG_Admin {
 		$cap = SAALSG_CAP;
 
 		$this->screen_hooks[] = add_menu_page(
-			__( 'Security Guard', 'strict-admin-auto-logout' ),
-			__( 'Security Guard', 'strict-admin-auto-logout' ),
+			__( 'Admin Session Security', 'mostafijemon-admin-session-security' ),
+			__( 'Admin Session Security', 'mostafijemon-admin-session-security' ),
 			$cap,
 			self::SLUG,
 			array( $this->pages, 'render_overview' ),
@@ -88,12 +88,12 @@ class SAALSG_Admin {
 		);
 
 		$subpages = array(
-			array( 'saalsg', __( 'Overview', 'strict-admin-auto-logout' ), 'render_overview' ),
-			array( 'saalsg-session', __( 'Session Security', 'strict-admin-auto-logout' ), 'render_session' ),
-			array( 'saalsg-username', __( 'Username Management', 'strict-admin-auto-logout' ), 'render_username' ),
-			array( 'saalsg-logs', __( 'Activity Logs', 'strict-admin-auto-logout' ), 'render_logs' ),
-			array( 'saalsg-settings', __( 'Settings', 'strict-admin-auto-logout' ), 'render_settings' ),
-			array( 'saalsg-diagnostics', __( 'Diagnostics', 'strict-admin-auto-logout' ), 'render_diagnostics' ),
+			array( 'saalsg', __( 'Overview', 'mostafijemon-admin-session-security' ), 'render_overview' ),
+			array( 'saalsg-session', __( 'Session Security', 'mostafijemon-admin-session-security' ), 'render_session' ),
+			array( 'saalsg-username', __( 'Username Management', 'mostafijemon-admin-session-security' ), 'render_username' ),
+			array( 'saalsg-logs', __( 'Activity Logs', 'mostafijemon-admin-session-security' ), 'render_logs' ),
+			array( 'saalsg-settings', __( 'Settings', 'mostafijemon-admin-session-security' ), 'render_settings' ),
+			array( 'saalsg-diagnostics', __( 'Diagnostics', 'mostafijemon-admin-session-security' ), 'render_diagnostics' ),
 		);
 
 		foreach ( $subpages as $sub ) {
