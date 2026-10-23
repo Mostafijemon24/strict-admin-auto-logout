@@ -2,7 +2,7 @@
 /**
  * Activation routine.
  *
- * @package AdminSessionSecuritySessionIntegrityControl
+ * @package NexusAdminSessionSecuritySessionIntegrityControl
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

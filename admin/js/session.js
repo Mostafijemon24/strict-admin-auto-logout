@@ -1,5 +1,5 @@
 /**
- * Admin Session Security & Session Integrity Control - client session monitor.
+ * Nexus Admin Session Security & Session Integrity Control - client session monitor.
  *
  * Lightweight activity detection + warning dialog. The browser timer is only
  * for UX; the server enforces the authoritative idle deadline. This script

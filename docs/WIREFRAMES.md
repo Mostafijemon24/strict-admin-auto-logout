@@ -5,7 +5,7 @@ bar + sidebar with an "Admin Session Security" submenu; main content area).
 
 ## Overview
 ```
-[ H1: Admin Session Security & Session Integrity Control ]   [Configure Session Security][View Activity Logs]
+[ H1: Nexus Admin Session Security & Session Integrity Control ]   [Configure Session Security][View Activity Logs]
 [ ● status: Idle auto-logout active/disabled ]
 [ Attention required (only if diagnostics warn) → Review ]
 [ Metric: Idle timeout ][ Covered roles ][ Warning before logout ][ Username mgmt ]

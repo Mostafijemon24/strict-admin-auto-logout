@@ -2,7 +2,7 @@
 /**
  * Admin page renderers.
  *
- * @package AdminSessionSecuritySessionIntegrityControl
+ * @package NexusAdminSessionSecuritySessionIntegrityControl
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -37,7 +37,7 @@ class SAALSG_Admin_Pages {
 	 */
 	private function guard() {
 		if ( ! SAALSG_Capabilities::current_user_can_manage() ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'admin-session-security-session-integrity-control' ), 403 );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'nexus-admin-session-security-session-integrity-control' ), 403 );
 		}
 	}
 
@@ -66,12 +66,12 @@ class SAALSG_Admin_Pages {
 	private function scope_label( $scope ) {
 		switch ( $scope ) {
 			case 'admins_editors':
-				return __( 'Administrators & Editors', 'admin-session-security-session-integrity-control' );
+				return __( 'Administrators & Editors', 'nexus-admin-session-security-session-integrity-control' );
 			case 'custom':
-				return __( 'Selected roles', 'admin-session-security-session-integrity-control' );
+				return __( 'Selected roles', 'nexus-admin-session-security-session-integrity-control' );
 			case 'admins':
 			default:
-				return __( 'Administrators only', 'admin-session-security-session-integrity-control' );
+				return __( 'Administrators only', 'nexus-admin-session-security-session-integrity-control' );
 		}
 	}
 
@@ -100,14 +100,14 @@ class SAALSG_Admin_Pages {
 	public function sev_label( $severity ) {
 		switch ( $severity ) {
 			case 'warning':
-				return __( 'Warning', 'admin-session-security-session-integrity-control' );
+				return __( 'Warning', 'nexus-admin-session-security-session-integrity-control' );
 			case 'error':
-				return __( 'Error', 'admin-session-security-session-integrity-control' );
+				return __( 'Error', 'nexus-admin-session-security-session-integrity-control' );
 			case 'notice':
-				return __( 'Notice', 'admin-session-security-session-integrity-control' );
+				return __( 'Notice', 'nexus-admin-session-security-session-integrity-control' );
 			case 'info':
 			default:
-				return __( 'Info', 'admin-session-security-session-integrity-control' );
+				return __( 'Info', 'nexus-admin-session-security-session-integrity-control' );
 		}
 	}
 
@@ -137,16 +137,16 @@ class SAALSG_Admin_Pages {
 	public function state_label( $state ) {
 		switch ( $state ) {
 			case 'pass':
-				return __( 'Passed', 'admin-session-security-session-integrity-control' );
+				return __( 'Passed', 'nexus-admin-session-security-session-integrity-control' );
 			case 'warning':
-				return __( 'Warning', 'admin-session-security-session-integrity-control' );
+				return __( 'Warning', 'nexus-admin-session-security-session-integrity-control' );
 			case 'fail':
-				return __( 'Failed', 'admin-session-security-session-integrity-control' );
+				return __( 'Failed', 'nexus-admin-session-security-session-integrity-control' );
 			case 'unsupported':
-				return __( 'Unsupported', 'admin-session-security-session-integrity-control' );
+				return __( 'Unsupported', 'nexus-admin-session-security-session-integrity-control' );
 			case 'notchecked':
 			default:
-				return __( 'Not checked', 'admin-session-security-session-integrity-control' );
+				return __( 'Not checked', 'nexus-admin-session-security-session-integrity-control' );
 		}
 	}
 
