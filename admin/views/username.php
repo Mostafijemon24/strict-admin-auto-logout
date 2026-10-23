@@ -2,7 +2,7 @@
 /**
  * Username Management screen view.
  *
- * @package MostafijemonAdminSessionSecurity
+ * @package AdminSessionSecuritySessionIntegrityControl
  *
  * @var array   $data    View data.
  * @var bool    $enabled Whether the workflow is enabled.
@@ -19,15 +19,15 @@ $reauth  = $data['reauth'];
 $current = $data['current'];
 ?>
 <div class="wrap saalsg">
-	<h1 class="saalsg-h1"><?php esc_html_e( 'Username Management', 'mostafijemon-admin-session-security' ); ?></h1>
+	<h1 class="saalsg-h1"><?php esc_html_e( 'Username Management', 'admin-session-security-session-integrity-control' ); ?></h1>
 	<p class="saalsg-subtle saalsg-subtle--lead">
-		<?php esc_html_e( 'Change a login username through an authorized, confirmed workflow. The user ID, roles, capabilities and all content ownership are preserved.', 'mostafijemon-admin-session-security' ); ?>
+		<?php esc_html_e( 'Change a login username through an authorized, confirmed workflow. The user ID, roles, capabilities and all content ownership are preserved.', 'admin-session-security-session-integrity-control' ); ?>
 	</p>
 
 	<div class="saalsg-note saalsg-note--danger">
 		<?php
 		echo wp_kses(
-			__( 'Changing a username is <strong>not</strong> a substitute for a strong password, MFA, or correct permissions. It is an account-management action, not a brute-force defense.', 'mostafijemon-admin-session-security' ),
+			__( 'Changing a username is <strong>not</strong> a substitute for a strong password, MFA, or correct permissions. It is an account-management action, not a brute-force defense.', 'admin-session-security-session-integrity-control' ),
 			array( 'strong' => array() )
 		);
 		?>
@@ -35,22 +35,22 @@ $current = $data['current'];
 
 	<?php if ( ! $enabled ) : ?>
 		<div class="saalsg-card saalsg-pad">
-			<p><?php esc_html_e( 'Username management is currently disabled.', 'mostafijemon-admin-session-security' ); ?></p>
-			<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=saalsg-settings' ) ); ?>"><?php esc_html_e( 'Enable in Settings', 'mostafijemon-admin-session-security' ); ?></a>
+			<p><?php esc_html_e( 'Username management is currently disabled.', 'admin-session-security-session-integrity-control' ); ?></p>
+			<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=saalsg-settings' ) ); ?>"><?php esc_html_e( 'Enable in Settings', 'admin-session-security-session-integrity-control' ); ?></a>
 		</div>
 	<?php else : ?>
 		<div class="saalsg-card saalsg-pad">
 			<div class="saalsg-userhead">
 				<div>
-					<div class="saalsg-subtle"><?php esc_html_e( 'Current username', 'mostafijemon-admin-session-security' ); ?></div>
+					<div class="saalsg-subtle"><?php esc_html_e( 'Current username', 'admin-session-security-session-integrity-control' ); ?></div>
 					<div class="saalsg-userhead__v"><?php echo esc_html( $current->user_login ); ?></div>
 				</div>
 				<div>
-					<div class="saalsg-subtle"><?php esc_html_e( 'User ID (unchanged)', 'mostafijemon-admin-session-security' ); ?></div>
+					<div class="saalsg-subtle"><?php esc_html_e( 'User ID (unchanged)', 'admin-session-security-session-integrity-control' ); ?></div>
 					<div class="saalsg-userhead__v">#<?php echo esc_html( $current->ID ); ?></div>
 				</div>
 				<div>
-					<div class="saalsg-subtle"><?php esc_html_e( 'Role', 'mostafijemon-admin-session-security' ); ?></div>
+					<div class="saalsg-subtle"><?php esc_html_e( 'Role', 'admin-session-security-session-integrity-control' ); ?></div>
 					<div class="saalsg-userhead__v"><?php echo esc_html( implode( ', ', $current->roles ) ); ?></div>
 				</div>
 			</div>
@@ -60,26 +60,26 @@ $current = $data['current'];
 				<input type="hidden" name="user_id" value="<?php echo esc_attr( $current->ID ); ?>">
 				<?php wp_nonce_field( 'saalsg_change_username' ); ?>
 
-				<label class="saalsg-label" for="saalsg-new-username"><?php esc_html_e( 'New username', 'mostafijemon-admin-session-security' ); ?></label>
-				<input type="text" id="saalsg-new-username" name="new_username" placeholder="<?php esc_attr_e( 'e.g. secure_admin', 'mostafijemon-admin-session-security' ); ?>" class="regular-text" autocomplete="off">
+				<label class="saalsg-label" for="saalsg-new-username"><?php esc_html_e( 'New username', 'admin-session-security-session-integrity-control' ); ?></label>
+				<input type="text" id="saalsg-new-username" name="new_username" placeholder="<?php esc_attr_e( 'e.g. secure_admin', 'admin-session-security-session-integrity-control' ); ?>" class="regular-text" autocomplete="off">
 				<div class="saalsg-validation" id="saalsg-validation" aria-live="polite"></div>
 
 				<ul class="saalsg-hints">
-					<li><?php esc_html_e( 'Letters, numbers, spaces, and . - _ @ are allowed.', 'mostafijemon-admin-session-security' ); ?></li>
-					<li><?php esc_html_e( 'Must be unique across the site.', 'mostafijemon-admin-session-security' ); ?></li>
-					<li><?php esc_html_e( 'Active sessions for this account will be invalidated after the change.', 'mostafijemon-admin-session-security' ); ?></li>
+					<li><?php esc_html_e( 'Letters, numbers, spaces, and . - _ @ are allowed.', 'admin-session-security-session-integrity-control' ); ?></li>
+					<li><?php esc_html_e( 'Must be unique across the site.', 'admin-session-security-session-integrity-control' ); ?></li>
+					<li><?php esc_html_e( 'Active sessions for this account will be invalidated after the change.', 'admin-session-security-session-integrity-control' ); ?></li>
 				</ul>
 
 				<?php if ( $reauth ) : ?>
 					<div class="saalsg-reauth">
-						<label class="saalsg-label" for="saalsg-reauth"><?php esc_html_e( 'Confirm your password to continue', 'mostafijemon-admin-session-security' ); ?></label>
+						<label class="saalsg-label" for="saalsg-reauth"><?php esc_html_e( 'Confirm your password to continue', 'admin-session-security-session-integrity-control' ); ?></label>
 						<input type="password" id="saalsg-reauth" name="reauth_password" autocomplete="current-password" class="regular-text">
-						<p class="saalsg-subtle"><?php esc_html_e( 'Reauthentication is required for sensitive account changes.', 'mostafijemon-admin-session-security' ); ?></p>
+						<p class="saalsg-subtle"><?php esc_html_e( 'Reauthentication is required for sensitive account changes.', 'admin-session-security-session-integrity-control' ); ?></p>
 					</div>
 				<?php endif; ?>
 
 				<p class="submit saalsg-submit">
-					<button type="submit" class="button button-primary" id="saalsg-submit-username"><?php esc_html_e( 'Change username', 'mostafijemon-admin-session-security' ); ?></button>
+					<button type="submit" class="button button-primary" id="saalsg-submit-username"><?php esc_html_e( 'Change username', 'admin-session-security-session-integrity-control' ); ?></button>
 				</p>
 			</form>
 		</div>

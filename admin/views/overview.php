@@ -2,7 +2,7 @@
 /**
  * Overview screen view.
  *
- * @package MostafijemonAdminSessionSecurity
+ * @package AdminSessionSecuritySessionIntegrityControl
  *
  * @var array                 $data        View data.
  * @var array                 $settings    Settings array.
@@ -24,8 +24,8 @@ $diagnostics = $data['diagnostics'];
 
 $enabled      = ! empty( $settings['enabled'] );
 $status_text  = $enabled
-	? __( 'Idle auto-logout is active', 'mostafijemon-admin-session-security' )
-	: __( 'Idle auto-logout is disabled', 'mostafijemon-admin-session-security' );
+	? __( 'Idle auto-logout is active', 'admin-session-security-session-integrity-control' )
+	: __( 'Idle auto-logout is disabled', 'admin-session-security-session-integrity-control' );
 $status_class = $enabled ? 'saalsg-dot--on' : 'saalsg-dot--off';
 
 $checks   = $diagnostics->run();
@@ -39,25 +39,25 @@ foreach ( $checks as $c ) {
 <div class="wrap saalsg">
 	<div class="saalsg-pageheader">
 		<div>
-			<h1 class="saalsg-h1"><?php esc_html_e( 'Mostafijemon Admin Session Security', 'mostafijemon-admin-session-security' ); ?></h1>
+			<h1 class="saalsg-h1"><?php esc_html_e( 'Admin Session Security & Session Integrity Control', 'admin-session-security-session-integrity-control' ); ?></h1>
 			<p class="saalsg-subtle">
 				<span class="saalsg-dot <?php echo esc_attr( $status_class ); ?>"></span>
 				<?php echo esc_html( $status_text ); ?>
 			</p>
 		</div>
 		<div class="saalsg-actions">
-			<a class="button button-primary" href="<?php echo esc_url( admin_url( 'admin.php?page=saalsg-session' ) ); ?>"><?php esc_html_e( 'Configure Session Security', 'mostafijemon-admin-session-security' ); ?></a>
-			<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=saalsg-logs' ) ); ?>"><?php esc_html_e( 'View Activity Logs', 'mostafijemon-admin-session-security' ); ?></a>
+			<a class="button button-primary" href="<?php echo esc_url( admin_url( 'admin.php?page=saalsg-session' ) ); ?>"><?php esc_html_e( 'Configure Session Security', 'admin-session-security-session-integrity-control' ); ?></a>
+			<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=saalsg-logs' ) ); ?>"><?php esc_html_e( 'View Activity Logs', 'admin-session-security-session-integrity-control' ); ?></a>
 		</div>
 	</div>
 
 	<?php if ( ! empty( $warnings ) ) : ?>
 		<div class="saalsg-attention">
-			<div class="saalsg-attention__title"><?php esc_html_e( 'Attention required', 'mostafijemon-admin-session-security' ); ?></div>
+			<div class="saalsg-attention__title"><?php esc_html_e( 'Attention required', 'admin-session-security-session-integrity-control' ); ?></div>
 			<?php foreach ( $warnings as $w ) : ?>
 				<div class="saalsg-attention__row">
 					<span><?php echo esc_html( $w['label'] . ' — ' . $w['detail'] ); ?></span>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=saalsg-diagnostics' ) ); ?>"><?php esc_html_e( 'Review', 'mostafijemon-admin-session-security' ); ?></a>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=saalsg-diagnostics' ) ); ?>"><?php esc_html_e( 'Review', 'admin-session-security-session-integrity-control' ); ?></a>
 				</div>
 			<?php endforeach; ?>
 		</div>
@@ -65,39 +65,39 @@ foreach ( $checks as $c ) {
 
 	<div class="saalsg-cards">
 		<div class="saalsg-card saalsg-card--metric">
-			<div class="saalsg-card__label"><?php esc_html_e( 'Idle timeout', 'mostafijemon-admin-session-security' ); ?></div>
-			<div class="saalsg-card__value"><?php echo esc_html( (int) $settings['timeout'] . ' ' . __( 'min', 'mostafijemon-admin-session-security' ) ); ?></div>
-			<div class="saalsg-card__sub"><?php echo $enabled ? esc_html__( 'Enforced server-side', 'mostafijemon-admin-session-security' ) : esc_html__( 'Policy disabled', 'mostafijemon-admin-session-security' ); ?></div>
+			<div class="saalsg-card__label"><?php esc_html_e( 'Idle timeout', 'admin-session-security-session-integrity-control' ); ?></div>
+			<div class="saalsg-card__value"><?php echo esc_html( (int) $settings['timeout'] . ' ' . __( 'min', 'admin-session-security-session-integrity-control' ) ); ?></div>
+			<div class="saalsg-card__sub"><?php echo $enabled ? esc_html__( 'Enforced server-side', 'admin-session-security-session-integrity-control' ) : esc_html__( 'Policy disabled', 'admin-session-security-session-integrity-control' ); ?></div>
 		</div>
 		<div class="saalsg-card saalsg-card--metric">
-			<div class="saalsg-card__label"><?php esc_html_e( 'Covered roles', 'mostafijemon-admin-session-security' ); ?></div>
+			<div class="saalsg-card__label"><?php esc_html_e( 'Covered roles', 'admin-session-security-session-integrity-control' ); ?></div>
 			<div class="saalsg-card__value"><?php echo esc_html( $scope_label ); ?></div>
 			<div class="saalsg-card__sub"><?php echo esc_html( implode( ', ', $policy->covered_roles() ) ); ?></div>
 		</div>
 		<div class="saalsg-card saalsg-card--metric">
-			<div class="saalsg-card__label"><?php esc_html_e( 'Warning before logout', 'mostafijemon-admin-session-security' ); ?></div>
-			<div class="saalsg-card__value"><?php echo ! empty( $settings['warn_enabled'] ) ? esc_html( (int) $settings['warn_interval'] . ' ' . __( 'min', 'mostafijemon-admin-session-security' ) ) : esc_html__( 'Off', 'mostafijemon-admin-session-security' ); ?></div>
-			<div class="saalsg-card__sub"><?php esc_html_e( 'Before deadline', 'mostafijemon-admin-session-security' ); ?></div>
+			<div class="saalsg-card__label"><?php esc_html_e( 'Warning before logout', 'admin-session-security-session-integrity-control' ); ?></div>
+			<div class="saalsg-card__value"><?php echo ! empty( $settings['warn_enabled'] ) ? esc_html( (int) $settings['warn_interval'] . ' ' . __( 'min', 'admin-session-security-session-integrity-control' ) ) : esc_html__( 'Off', 'admin-session-security-session-integrity-control' ); ?></div>
+			<div class="saalsg-card__sub"><?php esc_html_e( 'Before deadline', 'admin-session-security-session-integrity-control' ); ?></div>
 		</div>
 		<div class="saalsg-card saalsg-card--metric">
-			<div class="saalsg-card__label"><?php esc_html_e( 'Username management', 'mostafijemon-admin-session-security' ); ?></div>
-			<div class="saalsg-card__value"><?php echo ! empty( $settings['username_mgmt'] ) ? esc_html__( 'Available', 'mostafijemon-admin-session-security' ) : esc_html__( 'Disabled', 'mostafijemon-admin-session-security' ); ?></div>
-			<div class="saalsg-card__sub"><?php esc_html_e( 'Authorized workflow', 'mostafijemon-admin-session-security' ); ?></div>
+			<div class="saalsg-card__label"><?php esc_html_e( 'Username management', 'admin-session-security-session-integrity-control' ); ?></div>
+			<div class="saalsg-card__value"><?php echo ! empty( $settings['username_mgmt'] ) ? esc_html__( 'Available', 'admin-session-security-session-integrity-control' ) : esc_html__( 'Disabled', 'admin-session-security-session-integrity-control' ); ?></div>
+			<div class="saalsg-card__sub"><?php esc_html_e( 'Authorized workflow', 'admin-session-security-session-integrity-control' ); ?></div>
 		</div>
 	</div>
 
 	<div class="saalsg-grid">
 		<div class="saalsg-card">
-			<div class="saalsg-card__head"><?php esc_html_e( 'Recent activity', 'mostafijemon-admin-session-security' ); ?></div>
+			<div class="saalsg-card__head"><?php esc_html_e( 'Recent activity', 'admin-session-security-session-integrity-control' ); ?></div>
 			<?php if ( empty( $recent ) ) : ?>
-				<div class="saalsg-empty"><?php esc_html_e( 'No events recorded yet. Enable the idle policy to start logging.', 'mostafijemon-admin-session-security' ); ?></div>
+				<div class="saalsg-empty"><?php esc_html_e( 'No events recorded yet. Enable the idle policy to start logging.', 'admin-session-security-session-integrity-control' ); ?></div>
 			<?php else : ?>
 				<?php foreach ( $recent as $row ) : ?>
 					<div class="saalsg-logrow">
 						<span class="saalsg-badge <?php echo esc_attr( $this->sev_class( $row->severity ) ); ?>"><?php echo esc_html( $this->sev_label( $row->severity ) ); ?></span>
 						<div class="saalsg-logrow__body">
 							<div class="saalsg-logrow__desc"><?php echo esc_html( $row->description ); ?></div>
-							<div class="saalsg-logrow__meta"><?php echo esc_html( $row->created_at . ' · ' . ( $row->user_label ? $row->user_label : __( 'system', 'mostafijemon-admin-session-security' ) ) ); ?></div>
+							<div class="saalsg-logrow__meta"><?php echo esc_html( $row->created_at . ' · ' . ( $row->user_label ? $row->user_label : __( 'system', 'admin-session-security-session-integrity-control' ) ) ); ?></div>
 						</div>
 					</div>
 				<?php endforeach; ?>
@@ -105,15 +105,15 @@ foreach ( $checks as $c ) {
 		</div>
 
 		<div class="saalsg-card">
-			<div class="saalsg-card__head"><?php esc_html_e( 'Current session policy', 'mostafijemon-admin-session-security' ); ?></div>
+			<div class="saalsg-card__head"><?php esc_html_e( 'Current session policy', 'admin-session-security-session-integrity-control' ); ?></div>
 			<div class="saalsg-kv">
 				<?php
 				$rows = array(
-					array( __( 'Idle timeout', 'mostafijemon-admin-session-security' ), (int) $settings['timeout'] . ' ' . __( 'minutes', 'mostafijemon-admin-session-security' ) ),
-					array( __( 'Warning interval', 'mostafijemon-admin-session-security' ), ! empty( $settings['warn_enabled'] ) ? (int) $settings['warn_interval'] . ' ' . __( 'minutes', 'mostafijemon-admin-session-security' ) : __( 'Disabled', 'mostafijemon-admin-session-security' ) ),
-					array( __( 'Policy scope', 'mostafijemon-admin-session-security' ), $scope_label ),
-					array( __( 'Multiple-tab coordination', 'mostafijemon-admin-session-security' ), ! empty( $settings['multi_tab'] ) ? __( 'On', 'mostafijemon-admin-session-security' ) : __( 'Off', 'mostafijemon-admin-session-security' ) ),
-					array( __( 'Last configuration update', 'mostafijemon-admin-session-security' ), $settings['last_update'] ? $settings['last_update'] : __( 'Never', 'mostafijemon-admin-session-security' ) ),
+					array( __( 'Idle timeout', 'admin-session-security-session-integrity-control' ), (int) $settings['timeout'] . ' ' . __( 'minutes', 'admin-session-security-session-integrity-control' ) ),
+					array( __( 'Warning interval', 'admin-session-security-session-integrity-control' ), ! empty( $settings['warn_enabled'] ) ? (int) $settings['warn_interval'] . ' ' . __( 'minutes', 'admin-session-security-session-integrity-control' ) : __( 'Disabled', 'admin-session-security-session-integrity-control' ) ),
+					array( __( 'Policy scope', 'admin-session-security-session-integrity-control' ), $scope_label ),
+					array( __( 'Multiple-tab coordination', 'admin-session-security-session-integrity-control' ), ! empty( $settings['multi_tab'] ) ? __( 'On', 'admin-session-security-session-integrity-control' ) : __( 'Off', 'admin-session-security-session-integrity-control' ) ),
+					array( __( 'Last configuration update', 'admin-session-security-session-integrity-control' ), $settings['last_update'] ? $settings['last_update'] : __( 'Never', 'admin-session-security-session-integrity-control' ) ),
 				);
 				foreach ( $rows as $r ) :
 					?>

@@ -2,7 +2,7 @@
 /**
  * Tests for the server-side session validator.
  *
- * @package MostafijemonAdminSessionSecurity
+ * @package AdminSessionSecuritySessionIntegrityControl
  */
 
 /**

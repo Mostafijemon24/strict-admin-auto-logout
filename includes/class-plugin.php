@@ -2,7 +2,7 @@
 /**
  * Main plugin bootstrapper.
  *
- * @package MostafijemonAdminSessionSecurity
+ * @package AdminSessionSecuritySessionIntegrityControl
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -154,7 +154,7 @@ final class SAALSG_Plugin {
 	 */
 	public function load_textdomain() {
 		load_plugin_textdomain(
-			'mostafijemon-admin-session-security',
+			'admin-session-security-session-integrity-control',
 			false,
 			dirname( SAALSG_BASENAME ) . '/languages'
 		);

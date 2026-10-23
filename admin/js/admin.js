@@ -1,5 +1,5 @@
 /**
- * Mostafijemon Admin Session Security - admin screen interactions.
+ * Admin Session Security & Session Integrity Control - admin screen interactions.
  * Enhancements only; all security decisions happen server-side.
  */
 ( function () {

@@ -1,5 +1,5 @@
 {
-	"name": "mostafijemon/mostafijemon-admin-session-security",
+	"name": "mostafijemon/admin-session-security-session-integrity-control",
 	"description": "Server-enforced idle auto-logout for admin sessions, plus a safe administrator username-management workflow with audit logging.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",

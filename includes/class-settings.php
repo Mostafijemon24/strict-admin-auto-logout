@@ -2,7 +2,7 @@
 /**
  * Settings storage, defaults, validation and Settings API registration.
  *
- * @package MostafijemonAdminSessionSecurity
+ * @package AdminSessionSecuritySessionIntegrityControl
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

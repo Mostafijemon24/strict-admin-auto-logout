@@ -8,7 +8,7 @@
 	convertWarningsToExceptions="true"
 >
 	<testsuites>
-		<testsuite name="mostafijemon-admin-session-security">
+		<testsuite name="admin-session-security-session-integrity-control">
 			<directory suffix=".php">./tests/</directory>
 		</testsuite>
 	</testsuites>
