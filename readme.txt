@@ -1,4 +1,4 @@
-=== Nexus Admin Session Security & Session Integrity Control ===
+=== Auth Sentry ===
 Contributors: mostafijemon
 Tags: security, admin, session, auto-logout, inactivity
 Requires at least: 5.8
@@ -12,7 +12,7 @@ Server-enforced idle auto-logout for admin sessions, plus a safe, authorized adm
 
 == Description ==
 
-Nexus Admin Session Security & Session Integrity Control reduces the risk of unattended
+Auth Sentry reduces the risk of unattended
 administrative sessions. It has two independent modules.
 
 **Idle Auto-Logout**
@@ -42,9 +42,9 @@ exposes session data in HTML, JavaScript, logs, or REST responses.
 
 == Installation ==
 
-1. Upload the plugin to `/wp-content/plugins/nexus-admin-session-security-session-integrity-control/`.
+1. Upload the plugin to `/wp-content/plugins/auth-sentry/`.
 2. Activate it through the Plugins screen.
-3. Visit Admin Session Security → Session Security to configure the idle policy.
+3. Visit Auth Sentry → Session Security to configure the idle policy.
 
 If you ever lock yourself out through a misconfiguration, add
 `define( 'SAALSG_DISABLE', true );` to wp-config.php, fix the policy, then remove it.

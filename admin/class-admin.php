@@ -2,7 +2,7 @@
 /**
  * Admin controller: menu, assets and action routing.
  *
- * @package NexusAdminSessionSecuritySessionIntegrityControl
+ * @package AuthSentry
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -78,8 +78,8 @@ class SAALSG_Admin {
 		$cap = SAALSG_CAP;
 
 		$this->screen_hooks[] = add_menu_page(
-			__( 'Admin Session Security', 'nexus-admin-session-security-session-integrity-control' ),
-			__( 'Admin Session Security', 'nexus-admin-session-security-session-integrity-control' ),
+			__( 'Auth Sentry', 'auth-sentry' ),
+			__( 'Auth Sentry', 'auth-sentry' ),
 			$cap,
 			self::SLUG,
 			array( $this->pages, 'render_overview' ),
@@ -88,12 +88,12 @@ class SAALSG_Admin {
 		);
 
 		$subpages = array(
-			array( 'saalsg', __( 'Overview', 'nexus-admin-session-security-session-integrity-control' ), 'render_overview' ),
-			array( 'saalsg-session', __( 'Session Security', 'nexus-admin-session-security-session-integrity-control' ), 'render_session' ),
-			array( 'saalsg-username', __( 'Username Management', 'nexus-admin-session-security-session-integrity-control' ), 'render_username' ),
-			array( 'saalsg-logs', __( 'Activity Logs', 'nexus-admin-session-security-session-integrity-control' ), 'render_logs' ),
-			array( 'saalsg-settings', __( 'Settings', 'nexus-admin-session-security-session-integrity-control' ), 'render_settings' ),
-			array( 'saalsg-diagnostics', __( 'Diagnostics', 'nexus-admin-session-security-session-integrity-control' ), 'render_diagnostics' ),
+			array( 'saalsg', __( 'Overview', 'auth-sentry' ), 'render_overview' ),
+			array( 'saalsg-session', __( 'Session Security', 'auth-sentry' ), 'render_session' ),
+			array( 'saalsg-username', __( 'Username Management', 'auth-sentry' ), 'render_username' ),
+			array( 'saalsg-logs', __( 'Activity Logs', 'auth-sentry' ), 'render_logs' ),
+			array( 'saalsg-settings', __( 'Settings', 'auth-sentry' ), 'render_settings' ),
+			array( 'saalsg-diagnostics', __( 'Diagnostics', 'auth-sentry' ), 'render_diagnostics' ),
 		);
 
 		foreach ( $subpages as $sub ) {
