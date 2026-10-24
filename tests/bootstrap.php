@@ -2,7 +2,7 @@
 /**
  * PHPUnit bootstrap for the WordPress test suite.
  *
- * @package AuthSentry
+ * @package AuthSentryShield
  */
 
 $_tests_dir = getenv( 'WP_TESTS_DIR' );
@@ -28,7 +28,7 @@ require_once $_functions;
  * @return void
  */
 function _saalsg_manually_load_plugin() {
-	require dirname( __DIR__ ) . '/auth-sentry.php';
+	require dirname( __DIR__ ) . '/auth-sentry-shield.php';
 }
 tests_add_filter( 'muplugins_loaded', '_saalsg_manually_load_plugin' );
 

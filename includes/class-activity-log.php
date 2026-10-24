@@ -2,7 +2,7 @@
 /**
  * Activity (audit) log.
  *
- * @package AuthSentry
+ * @package AuthSentryShield
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

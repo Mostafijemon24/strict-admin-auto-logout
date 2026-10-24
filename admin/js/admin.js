@@ -1,5 +1,5 @@
 /**
- * Auth Sentry - admin screen interactions.
+ * Auth Sentry Shield - admin screen interactions.
  * Enhancements only; all security decisions happen server-side.
  */
 ( function () {

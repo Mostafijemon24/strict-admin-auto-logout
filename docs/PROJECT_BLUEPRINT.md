@@ -1,6 +1,6 @@
 # Project Blueprint
 
-**Plugin:** Auth Sentry
+**Plugin:** Auth Sentry Shield
 **Version:** 1.0.0
 **Status:** Implemented (foundation + both modules + prototype + docs). Automated
 tests are written but were **not executed** in this environment (no WordPress test

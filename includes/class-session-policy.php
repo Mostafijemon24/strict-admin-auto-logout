@@ -2,7 +2,7 @@
 /**
  * Session policy helper.
  *
- * @package AuthSentry
+ * @package AuthSentryShield
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

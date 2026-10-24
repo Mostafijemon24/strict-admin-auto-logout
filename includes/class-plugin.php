@@ -2,7 +2,7 @@
 /**
  * Main plugin bootstrapper.
  *
- * @package AuthSentry
+ * @package AuthSentryShield
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

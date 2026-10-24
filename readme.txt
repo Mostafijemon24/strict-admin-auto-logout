@@ -1,4 +1,4 @@
-=== Auth Sentry ===
+=== Auth Sentry Shield ===
 Contributors: mostafijemon
 Tags: security, admin, session, auto-logout, inactivity
 Requires at least: 5.8
@@ -12,7 +12,7 @@ Server-enforced idle auto-logout for admin sessions, plus a safe, authorized adm
 
 == Description ==
 
-Auth Sentry reduces the risk of unattended
+Auth Sentry Shield reduces the risk of unattended
 administrative sessions. It has two independent modules.
 
 **Idle Auto-Logout**
@@ -42,9 +42,9 @@ exposes session data in HTML, JavaScript, logs, or REST responses.
 
 == Installation ==
 
-1. Upload the plugin to `/wp-content/plugins/auth-sentry/`.
+1. Upload the plugin to `/wp-content/plugins/auth-sentry-shield/`.
 2. Activate it through the Plugins screen.
-3. Visit Auth Sentry → Session Security to configure the idle policy.
+3. Visit Auth Sentry Shield → Session Security to configure the idle policy.
 
 If you ever lock yourself out through a misconfiguration, add
 `define( 'SAALSG_DISABLE', true );` to wp-config.php, fix the policy, then remove it.
