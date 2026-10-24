@@ -2,7 +2,7 @@
 /**
  * Settings screen view.
  *
- * @package NexusAdminSessionSecuritySessionIntegrityControl
+ * @package AuthSentry
  *
  * @var array $data     View data.
  * @var array $settings Settings array.
@@ -14,18 +14,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $settings    = $data['settings'];
 $all_events  = array(
-	'policy'   => __( 'Policy changes', 'nexus-admin-session-security-session-integrity-control' ),
-	'session'  => __( 'Session events', 'nexus-admin-session-security-session-integrity-control' ),
-	'username' => __( 'Username changes', 'nexus-admin-session-security-session-integrity-control' ),
-	'security' => __( 'Security events', 'nexus-admin-session-security-session-integrity-control' ),
-	'compat'   => __( 'Compatibility warnings', 'nexus-admin-session-security-session-integrity-control' ),
+	'policy'   => __( 'Policy changes', 'auth-sentry' ),
+	'session'  => __( 'Session events', 'auth-sentry' ),
+	'username' => __( 'Username changes', 'auth-sentry' ),
+	'security' => __( 'Security events', 'auth-sentry' ),
+	'compat'   => __( 'Compatibility warnings', 'auth-sentry' ),
 );
 $log_events = (array) $settings['log_events'];
 ?>
 <div class="wrap saalsg">
-	<h1 class="saalsg-h1"><?php esc_html_e( 'Settings', 'nexus-admin-session-security-session-integrity-control' ); ?></h1>
+	<h1 class="saalsg-h1"><?php esc_html_e( 'Settings', 'auth-sentry' ); ?></h1>
 	<p class="saalsg-subtle saalsg-subtle--lead">
-		<?php esc_html_e( 'All state-changing actions require a capability check and a verified nonce on the server.', 'nexus-admin-session-security-session-integrity-control' ); ?>
+		<?php esc_html_e( 'All state-changing actions require a capability check and a verified nonce on the server.', 'auth-sentry' ); ?>
 	</p>
 
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -33,25 +33,25 @@ $log_events = (array) $settings['log_events'];
 		<?php wp_nonce_field( 'saalsg_save_settings' ); ?>
 
 		<div class="saalsg-card">
-			<div class="saalsg-card__head"><?php esc_html_e( 'Security', 'nexus-admin-session-security-session-integrity-control' ); ?></div>
+			<div class="saalsg-card__head"><?php esc_html_e( 'Security', 'auth-sentry' ); ?></div>
 			<div class="saalsg-settingrow">
-				<div><strong><?php esc_html_e( 'Username management', 'nexus-admin-session-security-session-integrity-control' ); ?></strong><div class="saalsg-subtle"><?php esc_html_e( 'Expose the authorized username-change workflow.', 'nexus-admin-session-security-session-integrity-control' ); ?></div></div>
+				<div><strong><?php esc_html_e( 'Username management', 'auth-sentry' ); ?></strong><div class="saalsg-subtle"><?php esc_html_e( 'Expose the authorized username-change workflow.', 'auth-sentry' ); ?></div></div>
 				<label class="saalsg-switch"><input type="checkbox" name="username_mgmt" value="1" <?php checked( ! empty( $settings['username_mgmt'] ) ); ?>><span></span></label>
 			</div>
 			<div class="saalsg-settingrow">
-				<div><strong><?php esc_html_e( 'Require reauthentication', 'nexus-admin-session-security-session-integrity-control' ); ?></strong><div class="saalsg-subtle"><?php esc_html_e( 'Prompt for the admin password before sensitive changes.', 'nexus-admin-session-security-session-integrity-control' ); ?></div></div>
+				<div><strong><?php esc_html_e( 'Require reauthentication', 'auth-sentry' ); ?></strong><div class="saalsg-subtle"><?php esc_html_e( 'Prompt for the admin password before sensitive changes.', 'auth-sentry' ); ?></div></div>
 				<label class="saalsg-switch"><input type="checkbox" name="reauth" value="1" <?php checked( ! empty( $settings['reauth'] ) ); ?>><span></span></label>
 			</div>
 			<div class="saalsg-settingrow">
-				<div><strong><?php esc_html_e( 'Safe post-login redirect', 'nexus-admin-session-security-session-integrity-control' ); ?></strong><div class="saalsg-subtle"><?php esc_html_e( 'Return to the originating admin page after re-login.', 'nexus-admin-session-security-session-integrity-control' ); ?></div></div>
+				<div><strong><?php esc_html_e( 'Safe post-login redirect', 'auth-sentry' ); ?></strong><div class="saalsg-subtle"><?php esc_html_e( 'Return to the originating admin page after re-login.', 'auth-sentry' ); ?></div></div>
 				<label class="saalsg-switch"><input type="checkbox" name="safe_redirect" value="1" <?php checked( ! empty( $settings['safe_redirect'] ) ); ?>><span></span></label>
 			</div>
 		</div>
 
 		<div class="saalsg-card">
-			<div class="saalsg-card__head"><?php esc_html_e( 'Logging', 'nexus-admin-session-security-session-integrity-control' ); ?></div>
+			<div class="saalsg-card__head"><?php esc_html_e( 'Logging', 'auth-sentry' ); ?></div>
 			<div class="saalsg-settingrow saalsg-settingrow--stack">
-				<div><strong><?php esc_html_e( 'Event types to record', 'nexus-admin-session-security-session-integrity-control' ); ?></strong></div>
+				<div><strong><?php esc_html_e( 'Event types to record', 'auth-sentry' ); ?></strong></div>
 				<div class="saalsg-checkgrid">
 					<?php foreach ( $all_events as $key => $label ) : ?>
 						<label class="saalsg-check">
@@ -62,27 +62,27 @@ $log_events = (array) $settings['log_events'];
 				</div>
 			</div>
 			<div class="saalsg-settingrow">
-				<div><strong><?php esc_html_e( 'Retention period (days)', 'nexus-admin-session-security-session-integrity-control' ); ?></strong><div class="saalsg-subtle"><?php esc_html_e( 'Events older than this are purged daily. 1–365.', 'nexus-admin-session-security-session-integrity-control' ); ?></div></div>
+				<div><strong><?php esc_html_e( 'Retention period (days)', 'auth-sentry' ); ?></strong><div class="saalsg-subtle"><?php esc_html_e( 'Events older than this are purged daily. 1–365.', 'auth-sentry' ); ?></div></div>
 				<input type="number" name="retention" min="1" max="365" value="<?php echo esc_attr( (int) $settings['retention'] ); ?>">
 			</div>
 		</div>
 
 		<div class="saalsg-card">
-			<div class="saalsg-card__head"><?php esc_html_e( 'Advanced', 'nexus-admin-session-security-session-integrity-control' ); ?></div>
+			<div class="saalsg-card__head"><?php esc_html_e( 'Advanced', 'auth-sentry' ); ?></div>
 			<div class="saalsg-settingrow">
-				<div><strong><?php esc_html_e( 'Debug mode', 'nexus-admin-session-security-session-integrity-control' ); ?></strong><div class="saalsg-subtle"><?php esc_html_e( 'Record additional diagnostic detail.', 'nexus-admin-session-security-session-integrity-control' ); ?></div></div>
+				<div><strong><?php esc_html_e( 'Debug mode', 'auth-sentry' ); ?></strong><div class="saalsg-subtle"><?php esc_html_e( 'Record additional diagnostic detail.', 'auth-sentry' ); ?></div></div>
 				<label class="saalsg-switch"><input type="checkbox" name="debug" value="1" <?php checked( ! empty( $settings['debug'] ) ); ?>><span></span></label>
 			</div>
 		</div>
 
 		<p class="submit saalsg-submit">
-			<button type="submit" class="button button-primary"><?php esc_html_e( 'Save settings', 'nexus-admin-session-security-session-integrity-control' ); ?></button>
+			<button type="submit" class="button button-primary"><?php esc_html_e( 'Save settings', 'auth-sentry' ); ?></button>
 		</p>
 	</form>
 
-	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return confirm('<?php echo esc_js( __( 'Reset all settings to defaults? This cannot be undone.', 'nexus-admin-session-security-session-integrity-control' ) ); ?>');">
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return confirm('<?php echo esc_js( __( 'Reset all settings to defaults? This cannot be undone.', 'auth-sentry' ) ); ?>');">
 		<input type="hidden" name="action" value="saalsg_reset">
 		<?php wp_nonce_field( 'saalsg_reset' ); ?>
-		<button type="submit" class="button saalsg-danger-btn"><?php esc_html_e( 'Reset all to defaults', 'nexus-admin-session-security-session-integrity-control' ); ?></button>
+		<button type="submit" class="button saalsg-danger-btn"><?php esc_html_e( 'Reset all to defaults', 'auth-sentry' ); ?></button>
 	</form>
 </div>

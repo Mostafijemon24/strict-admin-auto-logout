@@ -2,7 +2,7 @@
 /**
  * Administrator username-management service.
  *
- * @package NexusAdminSessionSecuritySessionIntegrityControl
+ * @package AuthSentry
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -45,34 +45,34 @@ class SAALSG_Username_Manager {
 		$raw = is_string( $raw ) ? trim( $raw ) : '';
 
 		if ( '' === $raw ) {
-			return new WP_Error( 'saalsg_empty', __( 'Please enter a new username.', 'nexus-admin-session-security-session-integrity-control' ) );
+			return new WP_Error( 'saalsg_empty', __( 'Please enter a new username.', 'auth-sentry' ) );
 		}
 
 		$sanitized = sanitize_user( $raw, false );
 
 		if ( '' === $sanitized || $sanitized !== $raw ) {
-			return new WP_Error( 'saalsg_invalid', __( 'The username contains characters that are not allowed.', 'nexus-admin-session-security-session-integrity-control' ) );
+			return new WP_Error( 'saalsg_invalid', __( 'The username contains characters that are not allowed.', 'auth-sentry' ) );
 		}
 
 		if ( ! validate_username( $sanitized ) ) {
-			return new WP_Error( 'saalsg_invalid', __( 'That username is not valid.', 'nexus-admin-session-security-session-integrity-control' ) );
+			return new WP_Error( 'saalsg_invalid', __( 'That username is not valid.', 'auth-sentry' ) );
 		}
 
 		if ( mb_strlen( $sanitized ) > 60 ) {
-			return new WP_Error( 'saalsg_too_long', __( 'Usernames must be 60 characters or fewer.', 'nexus-admin-session-security-session-integrity-control' ) );
+			return new WP_Error( 'saalsg_too_long', __( 'Usernames must be 60 characters or fewer.', 'auth-sentry' ) );
 		}
 
 		$target = get_userdata( $target_user_id );
 		if ( ! $target ) {
-			return new WP_Error( 'saalsg_no_user', __( 'The target user could not be found.', 'nexus-admin-session-security-session-integrity-control' ) );
+			return new WP_Error( 'saalsg_no_user', __( 'The target user could not be found.', 'auth-sentry' ) );
 		}
 
 		if ( strtolower( $sanitized ) === strtolower( $target->user_login ) ) {
-			return new WP_Error( 'saalsg_same', __( 'The new username matches the current one.', 'nexus-admin-session-security-session-integrity-control' ) );
+			return new WP_Error( 'saalsg_same', __( 'The new username matches the current one.', 'auth-sentry' ) );
 		}
 
 		if ( username_exists( $sanitized ) ) {
-			return new WP_Error( 'saalsg_exists', __( 'That username is already in use.', 'nexus-admin-session-security-session-integrity-control' ) );
+			return new WP_Error( 'saalsg_exists', __( 'That username is already in use.', 'auth-sentry' ) );
 		}
 
 		return $sanitized;
@@ -112,18 +112,18 @@ class SAALSG_Username_Manager {
 
 		// Authorization: plugin management capability + core user-edit capability.
 		if ( ! SAALSG_Capabilities::current_user_can_manage() ) {
-			$this->record_blocked( $target_user_id, __( 'Insufficient capability', 'nexus-admin-session-security-session-integrity-control' ) );
-			return new WP_Error( 'saalsg_forbidden', __( 'You are not allowed to change usernames.', 'nexus-admin-session-security-session-integrity-control' ) );
+			$this->record_blocked( $target_user_id, __( 'Insufficient capability', 'auth-sentry' ) );
+			return new WP_Error( 'saalsg_forbidden', __( 'You are not allowed to change usernames.', 'auth-sentry' ) );
 		}
 
 		if ( ! current_user_can( 'edit_user', $target_user_id ) ) {
-			$this->record_blocked( $target_user_id, __( 'Cannot edit target user', 'nexus-admin-session-security-session-integrity-control' ) );
-			return new WP_Error( 'saalsg_forbidden', __( 'You are not allowed to edit this user.', 'nexus-admin-session-security-session-integrity-control' ) );
+			$this->record_blocked( $target_user_id, __( 'Cannot edit target user', 'auth-sentry' ) );
+			return new WP_Error( 'saalsg_forbidden', __( 'You are not allowed to edit this user.', 'auth-sentry' ) );
 		}
 
 		$target = get_userdata( $target_user_id );
 		if ( ! $target ) {
-			return new WP_Error( 'saalsg_no_user', __( 'The target user could not be found.', 'nexus-admin-session-security-session-integrity-control' ) );
+			return new WP_Error( 'saalsg_no_user', __( 'The target user could not be found.', 'auth-sentry' ) );
 		}
 
 		$validation = $this->validate_new_login( $new_login_raw, $target_user_id );
@@ -138,14 +138,14 @@ class SAALSG_Username_Manager {
 			$actor    = wp_get_current_user();
 			$password = isset( $args['reauth_password'] ) ? (string) $args['reauth_password'] : '';
 			if ( ! $this->verify_reauth( $actor, $password ) ) {
-				$this->record_blocked( $target_user_id, __( 'Reauthentication failed', 'nexus-admin-session-security-session-integrity-control' ) );
-				return new WP_Error( 'saalsg_reauth', __( 'Password confirmation failed. The username was not changed.', 'nexus-admin-session-security-session-integrity-control' ) );
+				$this->record_blocked( $target_user_id, __( 'Reauthentication failed', 'auth-sentry' ) );
+				return new WP_Error( 'saalsg_reauth', __( 'Password confirmation failed. The username was not changed.', 'auth-sentry' ) );
 			}
 		}
 
 		// Final uniqueness re-check immediately before the write (reduces races).
 		if ( username_exists( $new_login ) ) {
-			return new WP_Error( 'saalsg_exists', __( 'That username is already in use.', 'nexus-admin-session-security-session-integrity-control' ) );
+			return new WP_Error( 'saalsg_exists', __( 'That username is already in use.', 'auth-sentry' ) );
 		}
 
 		// Narrowly-scoped prepared update: only user_login, only this ID.
@@ -165,11 +165,11 @@ class SAALSG_Username_Manager {
 					'event'       => 'username_change_db_error',
 					'user_id'     => $target_user_id,
 					'user_label'  => $old_login,
-					'description' => __( 'Database error while changing username', 'nexus-admin-session-security-session-integrity-control' ),
-					'result'      => __( 'Failed', 'nexus-admin-session-security-session-integrity-control' ),
+					'description' => __( 'Database error while changing username', 'auth-sentry' ),
+					'result'      => __( 'Failed', 'auth-sentry' ),
 				)
 			);
-			return new WP_Error( 'saalsg_db', __( 'A database error prevented the change. No changes were made.', 'nexus-admin-session-security-session-integrity-control' ) );
+			return new WP_Error( 'saalsg_db', __( 'A database error prevented the change. No changes were made.', 'auth-sentry' ) );
 		}
 
 		clean_user_cache( $target_user_id );
@@ -184,11 +184,11 @@ class SAALSG_Username_Manager {
 					'event'       => 'username_change_verify_failed',
 					'user_id'     => $target_user_id,
 					'user_label'  => $old_login,
-					'description' => __( 'Username change could not be verified after writing', 'nexus-admin-session-security-session-integrity-control' ),
-					'result'      => __( 'Failed', 'nexus-admin-session-security-session-integrity-control' ),
+					'description' => __( 'Username change could not be verified after writing', 'auth-sentry' ),
+					'result'      => __( 'Failed', 'auth-sentry' ),
 				)
 			);
-			return new WP_Error( 'saalsg_verify', __( 'The change could not be verified. Please check the user account.', 'nexus-admin-session-security-session-integrity-control' ) );
+			return new WP_Error( 'saalsg_verify', __( 'The change could not be verified. Please check the user account.', 'auth-sentry' ) );
 		}
 
 		$self_change = ( $target_user_id === get_current_user_id() );
@@ -202,8 +202,8 @@ class SAALSG_Username_Manager {
 				'user_id'     => $target_user_id,
 				'user_label'  => $new_login,
 				/* translators: 1: old username, 2: new username. */
-				'description' => sprintf( __( 'Username changed (%1$s → %2$s)', 'nexus-admin-session-security-session-integrity-control' ), $old_login, $new_login ),
-				'result'      => __( 'Success', 'nexus-admin-session-security-session-integrity-control' ),
+				'description' => sprintf( __( 'Username changed (%1$s → %2$s)', 'auth-sentry' ), $old_login, $new_login ),
+				'result'      => __( 'Success', 'auth-sentry' ),
 			)
 		);
 
@@ -260,8 +260,8 @@ class SAALSG_Username_Manager {
 				'user_id'     => $actor ? $actor->ID : 0,
 				'user_label'  => $actor && $actor->ID ? $actor->user_login : 'unknown',
 				/* translators: %s: reason the change was blocked. */
-				'description' => sprintf( __( 'Username change blocked — %s', 'nexus-admin-session-security-session-integrity-control' ), $reason ),
-				'result'      => __( 'Blocked', 'nexus-admin-session-security-session-integrity-control' ),
+				'description' => sprintf( __( 'Username change blocked — %s', 'auth-sentry' ), $reason ),
+				'result'      => __( 'Blocked', 'auth-sentry' ),
 			)
 		);
 	}

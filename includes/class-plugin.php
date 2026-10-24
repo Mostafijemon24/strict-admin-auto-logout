@@ -2,7 +2,7 @@
 /**
  * Main plugin bootstrapper.
  *
- * @package NexusAdminSessionSecuritySessionIntegrityControl
+ * @package AuthSentry
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

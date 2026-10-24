@@ -5,7 +5,7 @@
  * Removes all plugin data: settings, the activity log table, the custom
  * capability, scheduled events and transients. Runs only on real uninstall.
  *
- * @package NexusAdminSessionSecuritySessionIntegrityControl
+ * @package AuthSentry
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {

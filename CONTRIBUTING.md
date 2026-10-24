@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in improving Nexus Admin Session Security & Session Integrity Control.
+Thanks for your interest in improving Auth Sentry.
 
 ## Development setup
 
@@ -18,7 +18,7 @@ composer lint:fix   # phpcbf (auto-fix where possible)
 ```
 
 - Unique prefixes: functions `saalsg_`, constants/classes `SAALSG_` / `SAALSG`.
-- Text domain: `nexus-admin-session-security-session-integrity-control`.
+- Text domain: `auth-sentry`.
 - Guard files with `if ( ! defined( 'ABSPATH' ) ) { exit; }`.
 - Escape on output, sanitize on input, verify nonces and capabilities for every
   state-changing action.
