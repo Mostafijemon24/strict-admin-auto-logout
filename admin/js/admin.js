@@ -1,5 +1,5 @@
 /**
- * Nexus Admin Session Security & Session Integrity Control - admin screen interactions.
+ * Auth Sentry - admin screen interactions.
  * Enhancements only; all security decisions happen server-side.
  */
 ( function () {

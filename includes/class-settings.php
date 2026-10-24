@@ -2,7 +2,7 @@
 /**
  * Settings storage, defaults, validation and Settings API registration.
  *
- * @package NexusAdminSessionSecuritySessionIntegrityControl
+ * @package AuthSentry
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

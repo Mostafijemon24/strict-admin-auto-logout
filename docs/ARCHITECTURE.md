@@ -7,7 +7,7 @@ singleton bootstrapper. Admin UI code is isolated under `admin/` and loaded only
 in admin context.
 
 ```
-nexus-admin-session-security-session-integrity-control.php      Entry point: constants, lifecycle hooks, boot.
+auth-sentry.php      Entry point: constants, lifecycle hooks, boot.
 includes/
   class-plugin.php                Singleton; wires modules; registers hooks.
   class-activator.php             Capabilities, default options, log table, cron.

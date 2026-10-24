@@ -8,7 +8,7 @@
 	convertWarningsToExceptions="true"
 >
 	<testsuites>
-		<testsuite name="nexus-admin-session-security-session-integrity-control">
+		<testsuite name="auth-sentry">
 			<directory suffix=".php">./tests/</directory>
 		</testsuite>
 	</testsuites>
