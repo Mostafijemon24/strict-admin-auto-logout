@@ -2,7 +2,7 @@
 /**
  * Admin page renderers.
  *
- * @package AuthSentry
+ * @package AuthSentryShield
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -37,7 +37,7 @@ class SAALSG_Admin_Pages {
 	 */
 	private function guard() {
 		if ( ! SAALSG_Capabilities::current_user_can_manage() ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'auth-sentry' ), 403 );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'auth-sentry-shield' ), 403 );
 		}
 	}
 
@@ -66,12 +66,12 @@ class SAALSG_Admin_Pages {
 	private function scope_label( $scope ) {
 		switch ( $scope ) {
 			case 'admins_editors':
-				return __( 'Administrators & Editors', 'auth-sentry' );
+				return __( 'Administrators & Editors', 'auth-sentry-shield' );
 			case 'custom':
-				return __( 'Selected roles', 'auth-sentry' );
+				return __( 'Selected roles', 'auth-sentry-shield' );
 			case 'admins':
 			default:
-				return __( 'Administrators only', 'auth-sentry' );
+				return __( 'Administrators only', 'auth-sentry-shield' );
 		}
 	}
 
@@ -100,14 +100,14 @@ class SAALSG_Admin_Pages {
 	public function sev_label( $severity ) {
 		switch ( $severity ) {
 			case 'warning':
-				return __( 'Warning', 'auth-sentry' );
+				return __( 'Warning', 'auth-sentry-shield' );
 			case 'error':
-				return __( 'Error', 'auth-sentry' );
+				return __( 'Error', 'auth-sentry-shield' );
 			case 'notice':
-				return __( 'Notice', 'auth-sentry' );
+				return __( 'Notice', 'auth-sentry-shield' );
 			case 'info':
 			default:
-				return __( 'Info', 'auth-sentry' );
+				return __( 'Info', 'auth-sentry-shield' );
 		}
 	}
 
@@ -137,16 +137,16 @@ class SAALSG_Admin_Pages {
 	public function state_label( $state ) {
 		switch ( $state ) {
 			case 'pass':
-				return __( 'Passed', 'auth-sentry' );
+				return __( 'Passed', 'auth-sentry-shield' );
 			case 'warning':
-				return __( 'Warning', 'auth-sentry' );
+				return __( 'Warning', 'auth-sentry-shield' );
 			case 'fail':
-				return __( 'Failed', 'auth-sentry' );
+				return __( 'Failed', 'auth-sentry-shield' );
 			case 'unsupported':
-				return __( 'Unsupported', 'auth-sentry' );
+				return __( 'Unsupported', 'auth-sentry-shield' );
 			case 'notchecked':
 			default:
-				return __( 'Not checked', 'auth-sentry' );
+				return __( 'Not checked', 'auth-sentry-shield' );
 		}
 	}
 

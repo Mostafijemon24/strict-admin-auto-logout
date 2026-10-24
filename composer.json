@@ -1,5 +1,5 @@
 {
-	"name": "mostafijemon/auth-sentry",
+	"name": "mostafijemon/auth-sentry-shield",
 	"description": "Server-enforced idle auto-logout for admin sessions, plus a safe administrator username-management workflow with audit logging.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",

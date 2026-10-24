@@ -2,7 +2,7 @@
 /**
  * Environment and compatibility diagnostics.
  *
- * @package AuthSentry
+ * @package AuthSentryShield
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -52,37 +52,37 @@ class SAALSG_Diagnostics {
 		// WordPress version.
 		$wp_ok    = version_compare( $wp_version, '5.8', '>=' );
 		$checks[] = $this->check(
-			__( 'WordPress version', 'auth-sentry' ),
+			__( 'WordPress version', 'auth-sentry-shield' ),
 			$wp_ok ? 'pass' : 'warning',
 			/* translators: %s: WordPress version. */
-			sprintf( __( 'Running WordPress %s (minimum supported: 5.8).', 'auth-sentry' ), $wp_version )
+			sprintf( __( 'Running WordPress %s (minimum supported: 5.8).', 'auth-sentry-shield' ), $wp_version )
 		);
 
 		// PHP version.
 		$php_ok   = version_compare( PHP_VERSION, '7.4', '>=' );
 		$checks[] = $this->check(
-			__( 'PHP version', 'auth-sentry' ),
+			__( 'PHP version', 'auth-sentry-shield' ),
 			$php_ok ? 'pass' : 'warning',
 			/* translators: %s: PHP version. */
-			sprintf( __( 'Running PHP %s (minimum supported: 7.4).', 'auth-sentry' ), PHP_VERSION )
+			sprintf( __( 'Running PHP %s (minimum supported: 7.4).', 'auth-sentry-shield' ), PHP_VERSION )
 		);
 
 		// Plugin version.
 		$checks[] = $this->check(
-			__( 'Plugin version', 'auth-sentry' ),
+			__( 'Plugin version', 'auth-sentry-shield' ),
 			'pass',
 			/* translators: %s: plugin version. */
-			sprintf( __( 'Auth Sentry %s is active.', 'auth-sentry' ), SAALSG_VERSION )
+			sprintf( __( 'Auth Sentry Shield %s is active.', 'auth-sentry-shield' ), SAALSG_VERSION )
 		);
 
 		// Session token API support.
 		$tokens_ok = class_exists( 'WP_Session_Tokens' ) && function_exists( 'wp_get_session_token' );
 		$checks[]  = $this->check(
-			__( 'Session token API', 'auth-sentry' ),
+			__( 'Session token API', 'auth-sentry-shield' ),
 			$tokens_ok ? 'pass' : 'fail',
 			$tokens_ok
-				? __( 'WP_Session_Tokens is available; per-session activity metadata is supported.', 'auth-sentry' )
-				: __( 'WP_Session_Tokens is unavailable; idle enforcement cannot run.', 'auth-sentry' )
+				? __( 'WP_Session_Tokens is available; per-session activity metadata is supported.', 'auth-sentry-shield' )
+				: __( 'WP_Session_Tokens is unavailable; idle enforcement cannot run.', 'auth-sentry-shield' )
 		);
 
 		// Policy configuration validity.
@@ -91,59 +91,59 @@ class SAALSG_Diagnostics {
 		$covered      = $this->policy->covered_roles();
 		$policy_state = ( $timeout_ok && ! empty( $covered ) ) ? 'pass' : 'warning';
 		$checks[]     = $this->check(
-			__( 'Policy configuration', 'auth-sentry' ),
+			__( 'Policy configuration', 'auth-sentry-shield' ),
 			$this->policy->is_enabled() ? $policy_state : 'notchecked',
 			$this->policy->is_enabled()
 				/* translators: 1: timeout minutes, 2: covered roles. */
-				? sprintf( __( 'Idle timeout %1$d minutes; covered roles: %2$s.', 'auth-sentry' ), $timeout, implode( ', ', $covered ) )
-				: __( 'Idle auto-logout is currently disabled.', 'auth-sentry' )
+				? sprintf( __( 'Idle timeout %1$d minutes; covered roles: %2$s.', 'auth-sentry-shield' ), $timeout, implode( ', ', $covered ) )
+				: __( 'Idle auto-logout is currently disabled.', 'auth-sentry-shield' )
 		);
 
 		// Kill switch.
 		if ( SAALSG_DISABLE ) {
 			$checks[] = $this->check(
-				__( 'Recovery kill switch', 'auth-sentry' ),
+				__( 'Recovery kill switch', 'auth-sentry-shield' ),
 				'warning',
-				__( 'SAALSG_DISABLE is defined; idle enforcement is turned off via wp-config.php.', 'auth-sentry' )
+				__( 'SAALSG_DISABLE is defined; idle enforcement is turned off via wp-config.php.', 'auth-sentry-shield' )
 			);
 		}
 
 		// Persistent object cache.
 		$ext_cache = wp_using_ext_object_cache();
 		$checks[]  = $this->check(
-			__( 'Object cache', 'auth-sentry' ),
+			__( 'Object cache', 'auth-sentry-shield' ),
 			$ext_cache ? 'warning' : 'pass',
 			$ext_cache
-				? __( 'A persistent object cache is active. Session metadata relies on user meta; verify sessions persist across requests.', 'auth-sentry' )
-				: __( 'No external persistent object cache detected.', 'auth-sentry' )
+				? __( 'A persistent object cache is active. Session metadata relies on user meta; verify sessions persist across requests.', 'auth-sentry-shield' )
+				: __( 'No external persistent object cache detected.', 'auth-sentry-shield' )
 		);
 
 		// Multisite.
 		$checks[] = $this->check(
-			__( 'Multisite', 'auth-sentry' ),
+			__( 'Multisite', 'auth-sentry-shield' ),
 			is_multisite() ? 'warning' : 'pass',
 			is_multisite()
-				? __( 'Multisite detected. Settings are per-site; verify the policy on each site.', 'auth-sentry' )
-				: __( 'Single-site installation.', 'auth-sentry' )
+				? __( 'Multisite detected. Settings are per-site; verify the policy on each site.', 'auth-sentry-shield' )
+				: __( 'Single-site installation.', 'auth-sentry-shield' )
 		);
 
 		// Detected authentication integrations (best-effort).
 		$auth_filtered = has_filter( 'authenticate' ) || has_filter( 'determine_current_user' );
 		$checks[]      = $this->check(
-			__( 'Authentication integrations', 'auth-sentry' ),
+			__( 'Authentication integrations', 'auth-sentry-shield' ),
 			$auth_filtered ? 'warning' : 'pass',
 			$auth_filtered
-				? __( 'Custom authentication filters are present. Confirm they are compatible with standard session tokens.', 'auth-sentry' )
-				: __( 'No custom authentication filters detected.', 'auth-sentry' )
+				? __( 'Custom authentication filters are present. Confirm they are compatible with standard session tokens.', 'auth-sentry-shield' )
+				: __( 'No custom authentication filters detected.', 'auth-sentry-shield' )
 		);
 
 		// Last session-enforcement note.
 		$unsupported = get_transient( 'saalsg_unsupported_note' );
 		if ( $unsupported ) {
 			$checks[] = $this->check(
-				__( 'Last enforcement note', 'auth-sentry' ),
+				__( 'Last enforcement note', 'auth-sentry-shield' ),
 				'warning',
-				__( 'An unsupported-environment warning was recorded recently. See the Activity Logs.', 'auth-sentry' )
+				__( 'An unsupported-environment warning was recorded recently. See the Activity Logs.', 'auth-sentry-shield' )
 			);
 		}
 

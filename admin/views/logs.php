@@ -2,7 +2,7 @@
 /**
  * Activity Logs screen view.
  *
- * @package AuthSentry
+ * @package AuthSentryShield
  *
  * @var array  $data      View data.
  * @var array  $rows      Log rows.
@@ -30,18 +30,18 @@ $total_pages = max( 1, (int) ceil( $total / $per_page ) );
 $base_url    = admin_url( 'admin.php?page=saalsg-logs' );
 
 $tabs = array(
-	'all'      => __( 'All', 'auth-sentry' ),
-	'session'  => __( 'Session', 'auth-sentry' ),
-	'username' => __( 'Username', 'auth-sentry' ),
-	'policy'   => __( 'Policy', 'auth-sentry' ),
-	'security' => __( 'Security', 'auth-sentry' ),
-	'compat'   => __( 'Compatibility', 'auth-sentry' ),
+	'all'      => __( 'All', 'auth-sentry-shield' ),
+	'session'  => __( 'Session', 'auth-sentry-shield' ),
+	'username' => __( 'Username', 'auth-sentry-shield' ),
+	'policy'   => __( 'Policy', 'auth-sentry-shield' ),
+	'security' => __( 'Security', 'auth-sentry-shield' ),
+	'compat'   => __( 'Compatibility', 'auth-sentry-shield' ),
 );
 ?>
 <div class="wrap saalsg">
-	<h1 class="saalsg-h1"><?php esc_html_e( 'Activity Logs', 'auth-sentry' ); ?></h1>
+	<h1 class="saalsg-h1"><?php esc_html_e( 'Activity Logs', 'auth-sentry-shield' ); ?></h1>
 	<p class="saalsg-subtle saalsg-subtle--lead">
-		<?php esc_html_e( 'Security-relevant events. Passwords, cookies and session tokens are never recorded.', 'auth-sentry' ); ?>
+		<?php esc_html_e( 'Security-relevant events. Passwords, cookies and session tokens are never recorded.', 'auth-sentry-shield' ); ?>
 	</p>
 
 	<form method="get" class="saalsg-logbar">
@@ -51,24 +51,24 @@ $tabs = array(
 				<a class="saalsg-tab <?php echo $category === $key ? 'is-active' : ''; ?>" href="<?php echo esc_url( add_query_arg( array( 'cat' => $key ), $base_url ) ); ?>"><?php echo esc_html( $label ); ?></a>
 			<?php endforeach; ?>
 		</div>
-		<input type="search" name="s" value="<?php echo esc_attr( $search ); ?>" placeholder="<?php esc_attr_e( 'Search events…', 'auth-sentry' ); ?>">
+		<input type="search" name="s" value="<?php echo esc_attr( $search ); ?>" placeholder="<?php esc_attr_e( 'Search events…', 'auth-sentry-shield' ); ?>">
 		<input type="hidden" name="cat" value="<?php echo esc_attr( $category ); ?>">
-		<button type="submit" class="button"><?php esc_html_e( 'Search', 'auth-sentry' ); ?></button>
+		<button type="submit" class="button"><?php esc_html_e( 'Search', 'auth-sentry-shield' ); ?></button>
 	</form>
 
 	<div class="saalsg-card">
 		<table class="saalsg-table">
 			<thead>
 				<tr>
-					<th><?php esc_html_e( 'Time', 'auth-sentry' ); ?></th>
-					<th><?php esc_html_e( 'Event', 'auth-sentry' ); ?></th>
-					<th><?php esc_html_e( 'User', 'auth-sentry' ); ?></th>
-					<th><?php esc_html_e( 'Result', 'auth-sentry' ); ?></th>
+					<th><?php esc_html_e( 'Time', 'auth-sentry-shield' ); ?></th>
+					<th><?php esc_html_e( 'Event', 'auth-sentry-shield' ); ?></th>
+					<th><?php esc_html_e( 'User', 'auth-sentry-shield' ); ?></th>
+					<th><?php esc_html_e( 'Result', 'auth-sentry-shield' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
 				<?php if ( empty( $rows ) ) : ?>
-					<tr><td colspan="4" class="saalsg-empty"><?php esc_html_e( 'No events match the current filter.', 'auth-sentry' ); ?></td></tr>
+					<tr><td colspan="4" class="saalsg-empty"><?php esc_html_e( 'No events match the current filter.', 'auth-sentry-shield' ); ?></td></tr>
 				<?php else : ?>
 					<?php foreach ( $rows as $row ) : ?>
 						<tr>
@@ -77,7 +77,7 @@ $tabs = array(
 								<span class="saalsg-badge <?php echo esc_attr( $this->sev_class( $row->severity ) ); ?>"><?php echo esc_html( $this->sev_label( $row->severity ) ); ?></span>
 								<?php echo esc_html( $row->description ); ?>
 							</td>
-							<td><?php echo esc_html( $row->user_label ? $row->user_label : __( 'system', 'auth-sentry' ) ); ?></td>
+							<td><?php echo esc_html( $row->user_label ? $row->user_label : __( 'system', 'auth-sentry-shield' ) ); ?></td>
 							<td><?php echo esc_html( $row->result ); ?></td>
 						</tr>
 					<?php endforeach; ?>
@@ -91,7 +91,7 @@ $tabs = array(
 			<?php
 			printf(
 				/* translators: 1: shown count, 2: total, 3: retention days. */
-				esc_html__( 'Showing %1$d of %2$d events · retention %3$d days', 'auth-sentry' ),
+				esc_html__( 'Showing %1$d of %2$d events · retention %3$d days', 'auth-sentry-shield' ),
 				count( $rows ),
 				(int) $total,
 				(int) $retention
@@ -105,8 +105,8 @@ $tabs = array(
 			$prev_url      = add_query_arg( array( 'cat' => $category, 's' => $search, 'paged' => max( 1, $paged - 1 ) ), $base_url );
 			$next_url      = add_query_arg( array( 'cat' => $category, 's' => $search, 'paged' => min( $total_pages, $paged + 1 ) ), $base_url );
 			?>
-			<a class="button <?php echo $prev_disabled ? 'disabled' : ''; ?>" <?php echo $prev_disabled ? '' : 'href="' . esc_url( $prev_url ) . '"'; ?>>&lsaquo; <?php esc_html_e( 'Prev', 'auth-sentry' ); ?></a>
-			<a class="button <?php echo $next_disabled ? 'disabled' : ''; ?>" <?php echo $next_disabled ? '' : 'href="' . esc_url( $next_url ) . '"'; ?>><?php esc_html_e( 'Next', 'auth-sentry' ); ?> &rsaquo;</a>
+			<a class="button <?php echo $prev_disabled ? 'disabled' : ''; ?>" <?php echo $prev_disabled ? '' : 'href="' . esc_url( $prev_url ) . '"'; ?>>&lsaquo; <?php esc_html_e( 'Prev', 'auth-sentry-shield' ); ?></a>
+			<a class="button <?php echo $next_disabled ? 'disabled' : ''; ?>" <?php echo $next_disabled ? '' : 'href="' . esc_url( $next_url ) . '"'; ?>><?php esc_html_e( 'Next', 'auth-sentry-shield' ); ?> &rsaquo;</a>
 		</span>
 	</div>
 </div>

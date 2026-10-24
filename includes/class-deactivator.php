@@ -2,7 +2,7 @@
 /**
  * Deactivation routine.
  *
- * @package AuthSentry
+ * @package AuthSentryShield
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

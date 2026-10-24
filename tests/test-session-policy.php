@@ -2,7 +2,7 @@
 /**
  * Tests for settings sanitization and session policy.
  *
- * @package AuthSentry
+ * @package AuthSentryShield
  */
 
 /**

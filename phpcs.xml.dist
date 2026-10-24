@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="Auth Sentry">
-	<description>WordPress Coding Standards for Auth Sentry.</description>
+<ruleset name="Auth Sentry Shield">
+	<description>WordPress Coding Standards for Auth Sentry Shield.</description>
 
 	<file>.</file>
 
@@ -26,7 +26,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="auth-sentry"/>
+				<element value="auth-sentry-shield"/>
 			</property>
 		</properties>
 	</rule>
