@@ -2,7 +2,7 @@
 /**
  * Settings storage, defaults, validation and Settings API registration.
  *
- * @package AuthSentry
+ * @package AuthSentryShield
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

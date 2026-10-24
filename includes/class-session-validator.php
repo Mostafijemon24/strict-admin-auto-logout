@@ -2,7 +2,7 @@
 /**
  * Authoritative, server-side idle-deadline computation.
  *
- * @package AuthSentry
+ * @package AuthSentryShield
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

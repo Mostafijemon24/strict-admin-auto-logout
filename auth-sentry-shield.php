@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Auth Sentry
+ * Plugin Name:       Auth Sentry Shield
  * Description:       Server-enforced idle auto-logout for administrative sessions, plus a safe, authorized administrator username-management workflow with audit logging.
  * Version:           1.0.0
  * Requires at least: 5.8
@@ -9,9 +9,9 @@
  * Author URI:        https://mostafijemon.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       auth-sentry
+ * Text Domain:       auth-sentry-shield
  *
- * @package AuthSentry
+ * @package AuthSentryShield
  */
 
 // Prevent direct access.
@@ -48,7 +48,7 @@ if ( ! defined( 'SAALSG_URL' ) ) {
 }
 
 /**
- * Plugin basename, e.g. "auth-sentry/auth-sentry.php".
+ * Plugin basename, e.g. "auth-sentry-shield/auth-sentry-shield.php".
  */
 if ( ! defined( 'SAALSG_BASENAME' ) ) {
 	define( 'SAALSG_BASENAME', plugin_basename( __FILE__ ) );

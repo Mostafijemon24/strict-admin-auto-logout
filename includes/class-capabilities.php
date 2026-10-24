@@ -2,7 +2,7 @@
 /**
  * Capability management.
  *
- * @package AuthSentry
+ * @package AuthSentryShield
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

@@ -2,7 +2,7 @@
 /**
  * Username Management screen view.
  *
- * @package AuthSentry
+ * @package AuthSentryShield
  *
  * @var array   $data    View data.
  * @var bool    $enabled Whether the workflow is enabled.
@@ -19,15 +19,15 @@ $reauth  = $data['reauth'];
 $current = $data['current'];
 ?>
 <div class="wrap saalsg">
-	<h1 class="saalsg-h1"><?php esc_html_e( 'Username Management', 'auth-sentry' ); ?></h1>
+	<h1 class="saalsg-h1"><?php esc_html_e( 'Username Management', 'auth-sentry-shield' ); ?></h1>
 	<p class="saalsg-subtle saalsg-subtle--lead">
-		<?php esc_html_e( 'Change a login username through an authorized, confirmed workflow. The user ID, roles, capabilities and all content ownership are preserved.', 'auth-sentry' ); ?>
+		<?php esc_html_e( 'Change a login username through an authorized, confirmed workflow. The user ID, roles, capabilities and all content ownership are preserved.', 'auth-sentry-shield' ); ?>
 	</p>
 
 	<div class="saalsg-note saalsg-note--danger">
 		<?php
 		echo wp_kses(
-			__( 'Changing a username is <strong>not</strong> a substitute for a strong password, MFA, or correct permissions. It is an account-management action, not a brute-force defense.', 'auth-sentry' ),
+			__( 'Changing a username is <strong>not</strong> a substitute for a strong password, MFA, or correct permissions. It is an account-management action, not a brute-force defense.', 'auth-sentry-shield' ),
 			array( 'strong' => array() )
 		);
 		?>
@@ -35,22 +35,22 @@ $current = $data['current'];
 
 	<?php if ( ! $enabled ) : ?>
 		<div class="saalsg-card saalsg-pad">
-			<p><?php esc_html_e( 'Username management is currently disabled.', 'auth-sentry' ); ?></p>
-			<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=saalsg-settings' ) ); ?>"><?php esc_html_e( 'Enable in Settings', 'auth-sentry' ); ?></a>
+			<p><?php esc_html_e( 'Username management is currently disabled.', 'auth-sentry-shield' ); ?></p>
+			<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=saalsg-settings' ) ); ?>"><?php esc_html_e( 'Enable in Settings', 'auth-sentry-shield' ); ?></a>
 		</div>
 	<?php else : ?>
 		<div class="saalsg-card saalsg-pad">
 			<div class="saalsg-userhead">
 				<div>
-					<div class="saalsg-subtle"><?php esc_html_e( 'Current username', 'auth-sentry' ); ?></div>
+					<div class="saalsg-subtle"><?php esc_html_e( 'Current username', 'auth-sentry-shield' ); ?></div>
 					<div class="saalsg-userhead__v"><?php echo esc_html( $current->user_login ); ?></div>
 				</div>
 				<div>
-					<div class="saalsg-subtle"><?php esc_html_e( 'User ID (unchanged)', 'auth-sentry' ); ?></div>
+					<div class="saalsg-subtle"><?php esc_html_e( 'User ID (unchanged)', 'auth-sentry-shield' ); ?></div>
 					<div class="saalsg-userhead__v">#<?php echo esc_html( $current->ID ); ?></div>
 				</div>
 				<div>
-					<div class="saalsg-subtle"><?php esc_html_e( 'Role', 'auth-sentry' ); ?></div>
+					<div class="saalsg-subtle"><?php esc_html_e( 'Role', 'auth-sentry-shield' ); ?></div>
 					<div class="saalsg-userhead__v"><?php echo esc_html( implode( ', ', $current->roles ) ); ?></div>
 				</div>
 			</div>
@@ -60,26 +60,26 @@ $current = $data['current'];
 				<input type="hidden" name="user_id" value="<?php echo esc_attr( $current->ID ); ?>">
 				<?php wp_nonce_field( 'saalsg_change_username' ); ?>
 
-				<label class="saalsg-label" for="saalsg-new-username"><?php esc_html_e( 'New username', 'auth-sentry' ); ?></label>
-				<input type="text" id="saalsg-new-username" name="new_username" placeholder="<?php esc_attr_e( 'e.g. secure_admin', 'auth-sentry' ); ?>" class="regular-text" autocomplete="off">
+				<label class="saalsg-label" for="saalsg-new-username"><?php esc_html_e( 'New username', 'auth-sentry-shield' ); ?></label>
+				<input type="text" id="saalsg-new-username" name="new_username" placeholder="<?php esc_attr_e( 'e.g. secure_admin', 'auth-sentry-shield' ); ?>" class="regular-text" autocomplete="off">
 				<div class="saalsg-validation" id="saalsg-validation" aria-live="polite"></div>
 
 				<ul class="saalsg-hints">
-					<li><?php esc_html_e( 'Letters, numbers, spaces, and . - _ @ are allowed.', 'auth-sentry' ); ?></li>
-					<li><?php esc_html_e( 'Must be unique across the site.', 'auth-sentry' ); ?></li>
-					<li><?php esc_html_e( 'Active sessions for this account will be invalidated after the change.', 'auth-sentry' ); ?></li>
+					<li><?php esc_html_e( 'Letters, numbers, spaces, and . - _ @ are allowed.', 'auth-sentry-shield' ); ?></li>
+					<li><?php esc_html_e( 'Must be unique across the site.', 'auth-sentry-shield' ); ?></li>
+					<li><?php esc_html_e( 'Active sessions for this account will be invalidated after the change.', 'auth-sentry-shield' ); ?></li>
 				</ul>
 
 				<?php if ( $reauth ) : ?>
 					<div class="saalsg-reauth">
-						<label class="saalsg-label" for="saalsg-reauth"><?php esc_html_e( 'Confirm your password to continue', 'auth-sentry' ); ?></label>
+						<label class="saalsg-label" for="saalsg-reauth"><?php esc_html_e( 'Confirm your password to continue', 'auth-sentry-shield' ); ?></label>
 						<input type="password" id="saalsg-reauth" name="reauth_password" autocomplete="current-password" class="regular-text">
-						<p class="saalsg-subtle"><?php esc_html_e( 'Reauthentication is required for sensitive account changes.', 'auth-sentry' ); ?></p>
+						<p class="saalsg-subtle"><?php esc_html_e( 'Reauthentication is required for sensitive account changes.', 'auth-sentry-shield' ); ?></p>
 					</div>
 				<?php endif; ?>
 
 				<p class="submit saalsg-submit">
-					<button type="submit" class="button button-primary" id="saalsg-submit-username"><?php esc_html_e( 'Change username', 'auth-sentry' ); ?></button>
+					<button type="submit" class="button button-primary" id="saalsg-submit-username"><?php esc_html_e( 'Change username', 'auth-sentry-shield' ); ?></button>
 				</p>
 			</form>
 		</div>

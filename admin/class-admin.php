@@ -2,7 +2,7 @@
 /**
  * Admin controller: menu, assets and action routing.
  *
- * @package AuthSentry
+ * @package AuthSentryShield
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -78,8 +78,8 @@ class SAALSG_Admin {
 		$cap = SAALSG_CAP;
 
 		$this->screen_hooks[] = add_menu_page(
-			__( 'Auth Sentry', 'auth-sentry' ),
-			__( 'Auth Sentry', 'auth-sentry' ),
+			__( 'Auth Sentry Shield', 'auth-sentry-shield' ),
+			__( 'Auth Sentry Shield', 'auth-sentry-shield' ),
 			$cap,
 			self::SLUG,
 			array( $this->pages, 'render_overview' ),
@@ -88,12 +88,12 @@ class SAALSG_Admin {
 		);
 
 		$subpages = array(
-			array( 'saalsg', __( 'Overview', 'auth-sentry' ), 'render_overview' ),
-			array( 'saalsg-session', __( 'Session Security', 'auth-sentry' ), 'render_session' ),
-			array( 'saalsg-username', __( 'Username Management', 'auth-sentry' ), 'render_username' ),
-			array( 'saalsg-logs', __( 'Activity Logs', 'auth-sentry' ), 'render_logs' ),
-			array( 'saalsg-settings', __( 'Settings', 'auth-sentry' ), 'render_settings' ),
-			array( 'saalsg-diagnostics', __( 'Diagnostics', 'auth-sentry' ), 'render_diagnostics' ),
+			array( 'saalsg', __( 'Overview', 'auth-sentry-shield' ), 'render_overview' ),
+			array( 'saalsg-session', __( 'Session Security', 'auth-sentry-shield' ), 'render_session' ),
+			array( 'saalsg-username', __( 'Username Management', 'auth-sentry-shield' ), 'render_username' ),
+			array( 'saalsg-logs', __( 'Activity Logs', 'auth-sentry-shield' ), 'render_logs' ),
+			array( 'saalsg-settings', __( 'Settings', 'auth-sentry-shield' ), 'render_settings' ),
+			array( 'saalsg-diagnostics', __( 'Diagnostics', 'auth-sentry-shield' ), 'render_diagnostics' ),
 		);
 
 		foreach ( $subpages as $sub ) {

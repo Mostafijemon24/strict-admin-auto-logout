@@ -1,4 +1,4 @@
-# Auth Sentry
+# Auth Sentry Shield
 
 A lightweight, dependency-free WordPress plugin that reduces the risk of
 unattended administrative sessions. It has two independent modules:
@@ -49,9 +49,9 @@ exposes session data in HTML, JavaScript, logs, or REST responses.
 
 ## Installation
 
-1. Copy this plugin folder into `wp-content/plugins/auth-sentry/`.
-2. Activate **Auth Sentry** from **Plugins**.
-3. Open **Auth Sentry → Session Security**, enable idle logout, choose a
+1. Copy this plugin folder into `wp-content/plugins/auth-sentry-shield/`.
+2. Activate **Auth Sentry Shield** from **Plugins**.
+3. Open **Auth Sentry Shield → Session Security**, enable idle logout, choose a
    timeout and role scope, and save.
 
 ## Recovery / anti-lockout
