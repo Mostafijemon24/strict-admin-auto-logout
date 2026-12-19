@@ -1,5 +1,5 @@
 === Strict Admin Auto-Logout & Security Guard ===
-Contributors: securityguard
+Contributors: mostafijemon
 Tags: security, admin, session, auto-logout, inactivity
 Requires at least: 5.8
 Tested up to: 6.6
