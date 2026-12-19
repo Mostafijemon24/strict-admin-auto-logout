@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" alt="Strict Admin Auto-Logout &amp; Security Guard — Server-enforced idle logout and an audited username workflow for WordPress administrators." width="100%">
+  <img src=".github/assets/banner.jpg" alt="Strict Admin Auto-Logout &amp; Security Guard — Server-enforced idle logout and an audited username workflow for WordPress administrators." width="100%">
 </p>
 
 <h1 align="center">Strict Admin Auto-Logout &amp; Security Guard</h1>
