@@ -1,0 +1,43 @@
+.bpi-wrap .bpi-lead { font-size: 14px; max-width: 760px; color: #50575e; }
+.bpi-tabs { margin-bottom: 16px; }
+.bpi-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr); gap: 20px; align-items: start; }
+@media (max-width: 1100px) { .bpi-grid { grid-template-columns: 1fr; } }
+
+.bpi-card { background: #fff; border: 1px solid #dcdcde; border-radius: 4px; padding: 16px 20px; margin-bottom: 20px; }
+.bpi-card h2 { margin-top: 0; font-size: 15px; }
+.bpi-label { display: block; font-weight: 600; margin-bottom: 6px; }
+.bpi-panel textarea { font-size: 13px; line-height: 1.6; }
+
+.bpi-presets { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid #f0f0f1; }
+.bpi-presets select { min-width: 200px; }
+
+.bpi-drop { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 36px 20px; border: 2px dashed #c3c4c7; border-radius: 6px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }
+.bpi-drop:hover, .bpi-drop.is-over { border-color: #2271b1; background: #f0f6fc; }
+.bpi-drop input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.bpi-drop:focus-within { outline: 2px solid #2271b1; outline-offset: 2px; }
+.bpi-drop .dashicons { font-size: 36px; width: 36px; height: 36px; color: #2271b1; }
+.bpi-file-list { margin: 12px 0 0; }
+.bpi-file-list li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid #f0f0f1; margin: 0; }
+.bpi-file-list .button-link { font-size: 18px; line-height: 1; text-decoration: none; }
+
+.bpi-options label { display: block; margin-bottom: 8px; }
+.bpi-options p { margin-bottom: 0; }
+
+.bpi-results { position: sticky; top: 46px; max-height: calc(100vh - 80px); overflow: auto; }
+.bpi-progress { height: 8px; background: #f0f0f1; border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
+.bpi-progress-bar { height: 100%; width: 0; background: #2271b1; transition: width .25s; }
+.bpi-summary { font-weight: 600; }
+.bpi-log { margin: 0; padding: 0; list-style: none; }
+.bpi-log li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 8px 0 8px 10px; border-left: 3px solid #dcdcde; border-bottom: 1px solid #f0f0f1; margin: 0; }
+.bpi-log strong { word-break: break-word; }
+.bpi-log .bpi-msg { grid-column: 1 / -1; color: #50575e; font-size: 12px; }
+.bpi-log .bpi-msg:empty { display: none; }
+.bpi-badge { font-size: 11px; padding: 1px 8px; border-radius: 10px; background: #f0f0f1; color: #50575e; white-space: nowrap; align-self: start; }
+.bpi-log .is-working { border-left-color: #2271b1; }
+.bpi-log .is-working .bpi-badge { background: #2271b1; color: #fff; }
+.bpi-log .is-installed { border-left-color: #00a32a; }
+.bpi-log .is-installed .bpi-badge { background: #edfaef; color: #00701a; }
+.bpi-log .is-exists { border-left-color: #dba617; }
+.bpi-log .is-exists .bpi-badge { background: #fcf9e8; color: #8a6100; }
+.bpi-log .is-error { border-left-color: #d63638; }
+.bpi-log .is-error .bpi-badge { background: #fcf0f1; color: #b32d2e; }

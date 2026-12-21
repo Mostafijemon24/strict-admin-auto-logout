@@ -10,6 +10,7 @@
 	<exclude-pattern>/build/*</exclude-pattern>
 	<exclude-pattern>/prototype/*</exclude-pattern>
 	<exclude-pattern>/docs/*</exclude-pattern>
+	<exclude-pattern>/bulk-plugin-installer/*</exclude-pattern>
 
 	<arg name="extensions" value="php"/>
 	<arg name="colors"/>
