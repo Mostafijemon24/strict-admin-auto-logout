@@ -3,7 +3,7 @@
  * Plugin Name:       Strict Admin Auto-Logout & Security Guard
  * Plugin URI:        https://github.com/Mostafijemon24/strict-admin-auto-logout
  * Description:       Server-enforced idle auto-logout for administrative sessions, plus a safe, authorized administrator username-management workflow with audit logging.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Mostafij Emon
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Plugin version. Keep in sync with the plugin header and readme.txt.
  */
 if ( ! defined( 'SAALSG_VERSION' ) ) {
-	define( 'SAALSG_VERSION', '1.0.0' );
+	define( 'SAALSG_VERSION', '1.0.1' );
 }
 
 /**

@@ -4,7 +4,7 @@ Tags: security, admin, session, auto-logout, inactivity
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,10 +64,18 @@ Yes. The user ID and all content ownership are preserved; only `user_login` chan
 
 == Changelog ==
 
+= 1.0.1 =
+* WordPress.org compliance: text domain matches the plugin slug, Tested up to 7.2.
+* Translations are loaded automatically by WordPress.org.
+* Hardened SQL escaping and cleaner uninstall routine.
+
 = 1.0.0 =
 * Initial release: idle auto-logout, username management, audit log, diagnostics.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Compliance and hardening update. Recommended for all users.
 
 = 1.0.0 =
 Initial release.
