@@ -52,7 +52,7 @@ class SAALSG_Admin_Actions {
 	 */
 	private function authorize( $action, $field = '_wpnonce' ) {
 		if ( ! SAALSG_Capabilities::current_user_can_manage() ) {
-			wp_die( esc_html__( 'You are not allowed to perform this action.', 'strict-admin-auto-logout' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to perform this action.', 'strict-admin-auto-logout-security-guard' ), 403 );
 		}
 		check_admin_referer( $action, $field );
 	}
@@ -105,13 +105,13 @@ class SAALSG_Admin_Actions {
 				'severity'    => 'info',
 				'event'       => 'policy_saved',
 				'user_id'     => get_current_user_id(),
-				/* translators: 1: timeout minutes, 2: enabled/disabled. */
 				'description' => sprintf(
-					__( 'Session policy saved (timeout %1$d minutes, %2$s)', 'strict-admin-auto-logout' ),
+					/* translators: 1: timeout minutes, 2: enabled/disabled. */
+					__( 'Session policy saved (timeout %1$d minutes, %2$s)', 'strict-admin-auto-logout-security-guard' ),
 					(int) $stored['timeout'],
-					$stored['enabled'] ? __( 'enabled', 'strict-admin-auto-logout' ) : __( 'disabled', 'strict-admin-auto-logout' )
+					$stored['enabled'] ? __( 'enabled', 'strict-admin-auto-logout-security-guard' ) : __( 'disabled', 'strict-admin-auto-logout-security-guard' )
 				),
-				'result'      => __( 'Saved', 'strict-admin-auto-logout' ),
+				'result'      => __( 'Saved', 'strict-admin-auto-logout-security-guard' ),
 			)
 		);
 
@@ -156,8 +156,8 @@ class SAALSG_Admin_Actions {
 				'severity'    => 'notice',
 				'event'       => 'reset_defaults',
 				'user_id'     => get_current_user_id(),
-				'description' => __( 'All settings reset to defaults', 'strict-admin-auto-logout' ),
-				'result'      => __( 'Reset', 'strict-admin-auto-logout' ),
+				'description' => __( 'All settings reset to defaults', 'strict-admin-auto-logout-security-guard' ),
+				'result'      => __( 'Reset', 'strict-admin-auto-logout-security-guard' ),
 			)
 		);
 
@@ -175,7 +175,7 @@ class SAALSG_Admin_Actions {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verified above.
 		$target_user_id = isset( $_POST['user_id'] ) ? absint( wp_unslash( $_POST['user_id'] ) ) : 0;
 		$new_login      = isset( $_POST['new_username'] ) ? sanitize_user( wp_unslash( $_POST['new_username'] ), false ) : '';
-		$reauth_pass    = isset( $_POST['reauth_password'] ) ? (string) wp_unslash( $_POST['reauth_password'] ) : '';
+		$reauth_pass    = isset( $_POST['reauth_password'] ) ? (string) wp_unslash( $_POST['reauth_password'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Passwords must not be altered; only passed to wp_check_password().
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		if ( 0 === $target_user_id ) {
@@ -225,14 +225,14 @@ class SAALSG_Admin_Actions {
 		}
 
 		$notice = sanitize_key( wp_unslash( $_GET['saalsg_notice'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$msg    = isset( $_GET['saalsg_msg'] ) ? sanitize_text_field( rawurldecode( wp_unslash( $_GET['saalsg_msg'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$msg    = isset( $_GET['saalsg_msg'] ) ? sanitize_text_field( wp_unslash( $_GET['saalsg_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 		$map = array(
-			'session_saved'  => array( 'success', __( 'Session policy saved.', 'strict-admin-auto-logout' ) ),
-			'settings_saved' => array( 'success', __( 'Settings saved.', 'strict-admin-auto-logout' ) ),
-			'reset_done'     => array( 'success', __( 'All settings were reset to defaults.', 'strict-admin-auto-logout' ) ),
-			'username_ok'    => array( 'success', __( 'Username updated successfully.', 'strict-admin-auto-logout' ) ),
-			'username_error' => array( 'error', __( 'Username change failed.', 'strict-admin-auto-logout' ) ),
+			'session_saved'  => array( 'success', __( 'Session policy saved.', 'strict-admin-auto-logout-security-guard' ) ),
+			'settings_saved' => array( 'success', __( 'Settings saved.', 'strict-admin-auto-logout-security-guard' ) ),
+			'reset_done'     => array( 'success', __( 'All settings were reset to defaults.', 'strict-admin-auto-logout-security-guard' ) ),
+			'username_ok'    => array( 'success', __( 'Username updated successfully.', 'strict-admin-auto-logout-security-guard' ) ),
+			'username_error' => array( 'error', __( 'Username change failed.', 'strict-admin-auto-logout-security-guard' ) ),
 		);
 
 		if ( ! isset( $map[ $notice ] ) ) {
@@ -244,7 +244,7 @@ class SAALSG_Admin_Actions {
 
 		if ( 'username_ok' === $notice && '' !== $msg ) {
 			/* translators: %s: new username. */
-			$text = sprintf( __( 'Username updated successfully to “%s”.', 'strict-admin-auto-logout' ), $msg );
+			$text = sprintf( __( 'Username updated successfully to “%s”.', 'strict-admin-auto-logout-security-guard' ), $msg );
 		} elseif ( 'username_error' === $notice && '' !== $msg ) {
 			$text = $msg;
 		}

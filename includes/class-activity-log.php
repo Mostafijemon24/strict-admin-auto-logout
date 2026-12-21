@@ -33,7 +33,7 @@ class SAALSG_Activity_Log {
 	 */
 	public static function table() {
 		global $wpdb;
-		return $wpdb->prefix . 'saalsg_log';
+		return esc_sql( $wpdb->prefix . 'saalsg_log' );
 	}
 
 	/**
@@ -123,7 +123,7 @@ class SAALSG_Activity_Log {
 			'result'      => isset( $args['result'] ) ? substr( sanitize_text_field( $args['result'] ), 0, 60 ) : '',
 		);
 
-		$ok = $wpdb->insert( self::table(), $data );
+		$ok = $wpdb->insert( self::table(), $data ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom plugin table; no WordPress API exists for it.
 
 		return $ok ? (int) $wpdb->insert_id : false;
 	}
@@ -149,8 +149,8 @@ class SAALSG_Activity_Log {
 		$offset   = ( $page - 1 ) * $per_page;
 
 		$table  = self::table();
-		$where  = 'WHERE 1=1';
-		$params = array();
+		$where  = 'WHERE 1 = %d';
+		$params = array( 1 );
 
 		if ( 'all' !== $category && in_array( $category, self::CATEGORIES, true ) ) {
 			$where   .= ' AND category = %s';
@@ -166,15 +166,14 @@ class SAALSG_Activity_Log {
 		}
 
 		// Total count.
+		// $table is the plugin's own escaped table name; $where holds only fixed SQL with placeholders.
 		$count_sql = "SELECT COUNT(*) FROM {$table} {$where}";
-		$total     = $params
-			? (int) $wpdb->get_var( $wpdb->prepare( $count_sql, $params ) ) // phpcs:ignore WordPress.DB.PreparedSQL
-			: (int) $wpdb->get_var( $count_sql ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL
+		$total     = (int) $wpdb->get_var( $wpdb->prepare( $count_sql, $params ) ); // phpcs:ignore WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Prepared; custom table; admin-only, uncached by design (live log).
 
 		// Rows.
 		$rows_params   = array_merge( $params, array( $per_page, $offset ) );
 		$rows_sql      = "SELECT * FROM {$table} {$where} ORDER BY created_at DESC, id DESC LIMIT %d OFFSET %d";
-		$rows          = $wpdb->get_results( $wpdb->prepare( $rows_sql, $rows_params ) ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$rows          = $wpdb->get_results( $wpdb->prepare( $rows_sql, $rows_params ) ); // phpcs:ignore WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Prepared; custom table; admin-only, uncached by design (live log).
 
 		return array(
 			'rows'  => is_array( $rows ) ? $rows : array(),
@@ -197,9 +196,11 @@ class SAALSG_Activity_Log {
 		$cutoff = gmdate( 'Y-m-d H:i:s', time() - ( $retention * DAY_IN_SECONDS ) );
 		$table  = self::table();
 
-		$deleted = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			$wpdb->prepare( "DELETE FROM {$table} WHERE created_at < %s", $cutoff ) // phpcs:ignore WordPress.DB.PreparedSQL
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Prepared query on the plugin's own escaped table name.
+		$deleted = $wpdb->query(
+			$wpdb->prepare( "DELETE FROM {$table} WHERE created_at < %s", $cutoff )
 		);
+		// phpcs:enable
 
 		return (int) $deleted;
 	}
@@ -212,6 +213,6 @@ class SAALSG_Activity_Log {
 	public function total() {
 		global $wpdb;
 		$table = self::table();
-		return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL
+		return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Plugin's own escaped table name; no user input.
 	}
 }

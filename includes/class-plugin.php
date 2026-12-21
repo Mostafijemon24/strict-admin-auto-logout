@@ -134,8 +134,6 @@ final class SAALSG_Plugin {
 	 * @return void
 	 */
 	private function init() {
-		add_action( 'init', array( $this, 'load_textdomain' ) );
-
 		$this->settings->register_hooks();
 		$this->enforcer->register_hooks();
 
@@ -145,18 +143,5 @@ final class SAALSG_Plugin {
 
 		// Daily retention cleanup for the activity log.
 		add_action( 'saalsg_daily_cleanup', array( $this->log, 'purge_expired' ) );
-	}
-
-	/**
-	 * Load translations.
-	 *
-	 * @return void
-	 */
-	public function load_textdomain() {
-		load_plugin_textdomain(
-			'strict-admin-auto-logout',
-			false,
-			dirname( SAALSG_BASENAME ) . '/languages'
-		);
 	}
 }

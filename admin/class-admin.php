@@ -78,8 +78,8 @@ class SAALSG_Admin {
 		$cap = SAALSG_CAP;
 
 		$this->screen_hooks[] = add_menu_page(
-			__( 'Security Guard', 'strict-admin-auto-logout' ),
-			__( 'Security Guard', 'strict-admin-auto-logout' ),
+			__( 'Security Guard', 'strict-admin-auto-logout-security-guard' ),
+			__( 'Security Guard', 'strict-admin-auto-logout-security-guard' ),
 			$cap,
 			self::SLUG,
 			array( $this->pages, 'render_overview' ),
@@ -88,12 +88,12 @@ class SAALSG_Admin {
 		);
 
 		$subpages = array(
-			array( 'saalsg', __( 'Overview', 'strict-admin-auto-logout' ), 'render_overview' ),
-			array( 'saalsg-session', __( 'Session Security', 'strict-admin-auto-logout' ), 'render_session' ),
-			array( 'saalsg-username', __( 'Username Management', 'strict-admin-auto-logout' ), 'render_username' ),
-			array( 'saalsg-logs', __( 'Activity Logs', 'strict-admin-auto-logout' ), 'render_logs' ),
-			array( 'saalsg-settings', __( 'Settings', 'strict-admin-auto-logout' ), 'render_settings' ),
-			array( 'saalsg-diagnostics', __( 'Diagnostics', 'strict-admin-auto-logout' ), 'render_diagnostics' ),
+			array( 'saalsg', __( 'Overview', 'strict-admin-auto-logout-security-guard' ), 'render_overview' ),
+			array( 'saalsg-session', __( 'Session Security', 'strict-admin-auto-logout-security-guard' ), 'render_session' ),
+			array( 'saalsg-username', __( 'Username Management', 'strict-admin-auto-logout-security-guard' ), 'render_username' ),
+			array( 'saalsg-logs', __( 'Activity Logs', 'strict-admin-auto-logout-security-guard' ), 'render_logs' ),
+			array( 'saalsg-settings', __( 'Settings', 'strict-admin-auto-logout-security-guard' ), 'render_settings' ),
+			array( 'saalsg-diagnostics', __( 'Diagnostics', 'strict-admin-auto-logout-security-guard' ), 'render_diagnostics' ),
 		);
 
 		foreach ( $subpages as $sub ) {

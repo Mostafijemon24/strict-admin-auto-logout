@@ -29,7 +29,8 @@
 ## Metadata
 - [ ] Version in plugin header, `SAALSG_VERSION`, `readme.txt` Stable tag, CHANGELOG all match.
 - [ ] `Tested up to` current.
-- [ ] POT template generated in `languages/` (`wp i18n make-pot`).
+- [ ] Translations are served by translate.wordpress.org (no bundled `languages/` folder needed).
+- [ ] `bin/build-zip.sh` run and the ZIP passes Plugin Check with no errors.
 
 ## GitHub
 - [ ] README, LICENSE, CHANGELOG, SECURITY, CONTRIBUTING present.

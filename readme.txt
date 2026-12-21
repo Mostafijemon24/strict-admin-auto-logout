@@ -2,7 +2,7 @@
 Contributors: mostafijemon
 Tags: security, admin, session, auto-logout, inactivity
 Requires at least: 5.8
-Tested up to: 6.6
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
@@ -42,7 +42,7 @@ exposes session data in HTML, JavaScript, logs, or REST responses.
 
 == Installation ==
 
-1. Upload the plugin to `/wp-content/plugins/strict-admin-auto-logout/`.
+1. Upload the plugin to `/wp-content/plugins/strict-admin-auto-logout-security-guard/`, or install it from Plugins → Add New.
 2. Activate it through the Plugins screen.
 3. Visit Security Guard → Session Security to configure the idle policy.
 

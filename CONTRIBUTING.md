@@ -18,7 +18,8 @@ composer lint:fix   # phpcbf (auto-fix where possible)
 ```
 
 - Unique prefixes: functions `saalsg_`, constants/classes `SAALSG_` / `SAALSG`.
-- Text domain: `strict-admin-auto-logout`.
+- Text domain: `strict-admin-auto-logout-security-guard` (must match the WordPress.org slug).
+- Build the WordPress.org ZIP with `bin/build-zip.sh` (writes `dist/strict-admin-auto-logout-security-guard.zip`).
 - Guard files with `if ( ! defined( 'ABSPATH' ) ) { exit; }`.
 - Escape on output, sanitize on input, verify nonces and capabilities for every
   state-changing action.

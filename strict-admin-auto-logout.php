@@ -10,8 +10,7 @@
  * Author URI:        https://mostafijemon.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       strict-admin-auto-logout
- * Domain Path:       /languages
+ * Text Domain:       strict-admin-auto-logout-security-guard
  *
  * @package StrictAdminAutoLogout
  */

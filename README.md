@@ -80,7 +80,7 @@ exposes session data in HTML, JavaScript, logs, or REST responses.
 
 ## Installation
 
-1. Copy this plugin folder into `wp-content/plugins/strict-admin-auto-logout/`.
+1. Copy this plugin folder into `wp-content/plugins/strict-admin-auto-logout-security-guard/`.
 2. Activate **Strict Admin Auto-Logout & Security Guard** from **Plugins**.
 3. Open **Security Guard → Session Security**, enable idle logout, choose a
    timeout and role scope, and save.

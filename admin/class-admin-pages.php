@@ -37,7 +37,7 @@ class SAALSG_Admin_Pages {
 	 */
 	private function guard() {
 		if ( ! SAALSG_Capabilities::current_user_can_manage() ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'strict-admin-auto-logout' ), 403 );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'strict-admin-auto-logout-security-guard' ), 403 );
 		}
 	}
 
@@ -66,12 +66,12 @@ class SAALSG_Admin_Pages {
 	private function scope_label( $scope ) {
 		switch ( $scope ) {
 			case 'admins_editors':
-				return __( 'Administrators & Editors', 'strict-admin-auto-logout' );
+				return __( 'Administrators & Editors', 'strict-admin-auto-logout-security-guard' );
 			case 'custom':
-				return __( 'Selected roles', 'strict-admin-auto-logout' );
+				return __( 'Selected roles', 'strict-admin-auto-logout-security-guard' );
 			case 'admins':
 			default:
-				return __( 'Administrators only', 'strict-admin-auto-logout' );
+				return __( 'Administrators only', 'strict-admin-auto-logout-security-guard' );
 		}
 	}
 
@@ -100,14 +100,14 @@ class SAALSG_Admin_Pages {
 	public function sev_label( $severity ) {
 		switch ( $severity ) {
 			case 'warning':
-				return __( 'Warning', 'strict-admin-auto-logout' );
+				return __( 'Warning', 'strict-admin-auto-logout-security-guard' );
 			case 'error':
-				return __( 'Error', 'strict-admin-auto-logout' );
+				return __( 'Error', 'strict-admin-auto-logout-security-guard' );
 			case 'notice':
-				return __( 'Notice', 'strict-admin-auto-logout' );
+				return __( 'Notice', 'strict-admin-auto-logout-security-guard' );
 			case 'info':
 			default:
-				return __( 'Info', 'strict-admin-auto-logout' );
+				return __( 'Info', 'strict-admin-auto-logout-security-guard' );
 		}
 	}
 
@@ -137,16 +137,16 @@ class SAALSG_Admin_Pages {
 	public function state_label( $state ) {
 		switch ( $state ) {
 			case 'pass':
-				return __( 'Passed', 'strict-admin-auto-logout' );
+				return __( 'Passed', 'strict-admin-auto-logout-security-guard' );
 			case 'warning':
-				return __( 'Warning', 'strict-admin-auto-logout' );
+				return __( 'Warning', 'strict-admin-auto-logout-security-guard' );
 			case 'fail':
-				return __( 'Failed', 'strict-admin-auto-logout' );
+				return __( 'Failed', 'strict-admin-auto-logout-security-guard' );
 			case 'unsupported':
-				return __( 'Unsupported', 'strict-admin-auto-logout' );
+				return __( 'Unsupported', 'strict-admin-auto-logout-security-guard' );
 			case 'notchecked':
 			default:
-				return __( 'Not checked', 'strict-admin-auto-logout' );
+				return __( 'Not checked', 'strict-admin-auto-logout-security-guard' );
 		}
 	}
 

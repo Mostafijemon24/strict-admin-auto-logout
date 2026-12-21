@@ -45,34 +45,34 @@ class SAALSG_Username_Manager {
 		$raw = is_string( $raw ) ? trim( $raw ) : '';
 
 		if ( '' === $raw ) {
-			return new WP_Error( 'saalsg_empty', __( 'Please enter a new username.', 'strict-admin-auto-logout' ) );
+			return new WP_Error( 'saalsg_empty', __( 'Please enter a new username.', 'strict-admin-auto-logout-security-guard' ) );
 		}
 
 		$sanitized = sanitize_user( $raw, false );
 
 		if ( '' === $sanitized || $sanitized !== $raw ) {
-			return new WP_Error( 'saalsg_invalid', __( 'The username contains characters that are not allowed.', 'strict-admin-auto-logout' ) );
+			return new WP_Error( 'saalsg_invalid', __( 'The username contains characters that are not allowed.', 'strict-admin-auto-logout-security-guard' ) );
 		}
 
 		if ( ! validate_username( $sanitized ) ) {
-			return new WP_Error( 'saalsg_invalid', __( 'That username is not valid.', 'strict-admin-auto-logout' ) );
+			return new WP_Error( 'saalsg_invalid', __( 'That username is not valid.', 'strict-admin-auto-logout-security-guard' ) );
 		}
 
 		if ( mb_strlen( $sanitized ) > 60 ) {
-			return new WP_Error( 'saalsg_too_long', __( 'Usernames must be 60 characters or fewer.', 'strict-admin-auto-logout' ) );
+			return new WP_Error( 'saalsg_too_long', __( 'Usernames must be 60 characters or fewer.', 'strict-admin-auto-logout-security-guard' ) );
 		}
 
 		$target = get_userdata( $target_user_id );
 		if ( ! $target ) {
-			return new WP_Error( 'saalsg_no_user', __( 'The target user could not be found.', 'strict-admin-auto-logout' ) );
+			return new WP_Error( 'saalsg_no_user', __( 'The target user could not be found.', 'strict-admin-auto-logout-security-guard' ) );
 		}
 
 		if ( strtolower( $sanitized ) === strtolower( $target->user_login ) ) {
-			return new WP_Error( 'saalsg_same', __( 'The new username matches the current one.', 'strict-admin-auto-logout' ) );
+			return new WP_Error( 'saalsg_same', __( 'The new username matches the current one.', 'strict-admin-auto-logout-security-guard' ) );
 		}
 
 		if ( username_exists( $sanitized ) ) {
-			return new WP_Error( 'saalsg_exists', __( 'That username is already in use.', 'strict-admin-auto-logout' ) );
+			return new WP_Error( 'saalsg_exists', __( 'That username is already in use.', 'strict-admin-auto-logout-security-guard' ) );
 		}
 
 		return $sanitized;
@@ -112,18 +112,18 @@ class SAALSG_Username_Manager {
 
 		// Authorization: plugin management capability + core user-edit capability.
 		if ( ! SAALSG_Capabilities::current_user_can_manage() ) {
-			$this->record_blocked( $target_user_id, __( 'Insufficient capability', 'strict-admin-auto-logout' ) );
-			return new WP_Error( 'saalsg_forbidden', __( 'You are not allowed to change usernames.', 'strict-admin-auto-logout' ) );
+			$this->record_blocked( $target_user_id, __( 'Insufficient capability', 'strict-admin-auto-logout-security-guard' ) );
+			return new WP_Error( 'saalsg_forbidden', __( 'You are not allowed to change usernames.', 'strict-admin-auto-logout-security-guard' ) );
 		}
 
 		if ( ! current_user_can( 'edit_user', $target_user_id ) ) {
-			$this->record_blocked( $target_user_id, __( 'Cannot edit target user', 'strict-admin-auto-logout' ) );
-			return new WP_Error( 'saalsg_forbidden', __( 'You are not allowed to edit this user.', 'strict-admin-auto-logout' ) );
+			$this->record_blocked( $target_user_id, __( 'Cannot edit target user', 'strict-admin-auto-logout-security-guard' ) );
+			return new WP_Error( 'saalsg_forbidden', __( 'You are not allowed to edit this user.', 'strict-admin-auto-logout-security-guard' ) );
 		}
 
 		$target = get_userdata( $target_user_id );
 		if ( ! $target ) {
-			return new WP_Error( 'saalsg_no_user', __( 'The target user could not be found.', 'strict-admin-auto-logout' ) );
+			return new WP_Error( 'saalsg_no_user', __( 'The target user could not be found.', 'strict-admin-auto-logout-security-guard' ) );
 		}
 
 		$validation = $this->validate_new_login( $new_login_raw, $target_user_id );
@@ -138,18 +138,18 @@ class SAALSG_Username_Manager {
 			$actor    = wp_get_current_user();
 			$password = isset( $args['reauth_password'] ) ? (string) $args['reauth_password'] : '';
 			if ( ! $this->verify_reauth( $actor, $password ) ) {
-				$this->record_blocked( $target_user_id, __( 'Reauthentication failed', 'strict-admin-auto-logout' ) );
-				return new WP_Error( 'saalsg_reauth', __( 'Password confirmation failed. The username was not changed.', 'strict-admin-auto-logout' ) );
+				$this->record_blocked( $target_user_id, __( 'Reauthentication failed', 'strict-admin-auto-logout-security-guard' ) );
+				return new WP_Error( 'saalsg_reauth', __( 'Password confirmation failed. The username was not changed.', 'strict-admin-auto-logout-security-guard' ) );
 			}
 		}
 
 		// Final uniqueness re-check immediately before the write (reduces races).
 		if ( username_exists( $new_login ) ) {
-			return new WP_Error( 'saalsg_exists', __( 'That username is already in use.', 'strict-admin-auto-logout' ) );
+			return new WP_Error( 'saalsg_exists', __( 'That username is already in use.', 'strict-admin-auto-logout-security-guard' ) );
 		}
 
 		// Narrowly-scoped prepared update: only user_login, only this ID.
-		$updated = $wpdb->update(
+		$updated = $wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- wp_update_user() cannot change user_login; caches are cleaned right after.
 			$wpdb->users,
 			array( 'user_login' => $new_login ),
 			array( 'ID' => $target_user_id ),
@@ -165,11 +165,11 @@ class SAALSG_Username_Manager {
 					'event'       => 'username_change_db_error',
 					'user_id'     => $target_user_id,
 					'user_label'  => $old_login,
-					'description' => __( 'Database error while changing username', 'strict-admin-auto-logout' ),
-					'result'      => __( 'Failed', 'strict-admin-auto-logout' ),
+					'description' => __( 'Database error while changing username', 'strict-admin-auto-logout-security-guard' ),
+					'result'      => __( 'Failed', 'strict-admin-auto-logout-security-guard' ),
 				)
 			);
-			return new WP_Error( 'saalsg_db', __( 'A database error prevented the change. No changes were made.', 'strict-admin-auto-logout' ) );
+			return new WP_Error( 'saalsg_db', __( 'A database error prevented the change. No changes were made.', 'strict-admin-auto-logout-security-guard' ) );
 		}
 
 		clean_user_cache( $target_user_id );
@@ -184,11 +184,11 @@ class SAALSG_Username_Manager {
 					'event'       => 'username_change_verify_failed',
 					'user_id'     => $target_user_id,
 					'user_label'  => $old_login,
-					'description' => __( 'Username change could not be verified after writing', 'strict-admin-auto-logout' ),
-					'result'      => __( 'Failed', 'strict-admin-auto-logout' ),
+					'description' => __( 'Username change could not be verified after writing', 'strict-admin-auto-logout-security-guard' ),
+					'result'      => __( 'Failed', 'strict-admin-auto-logout-security-guard' ),
 				)
 			);
-			return new WP_Error( 'saalsg_verify', __( 'The change could not be verified. Please check the user account.', 'strict-admin-auto-logout' ) );
+			return new WP_Error( 'saalsg_verify', __( 'The change could not be verified. Please check the user account.', 'strict-admin-auto-logout-security-guard' ) );
 		}
 
 		$self_change = ( $target_user_id === get_current_user_id() );
@@ -202,8 +202,8 @@ class SAALSG_Username_Manager {
 				'user_id'     => $target_user_id,
 				'user_label'  => $new_login,
 				/* translators: 1: old username, 2: new username. */
-				'description' => sprintf( __( 'Username changed (%1$s → %2$s)', 'strict-admin-auto-logout' ), $old_login, $new_login ),
-				'result'      => __( 'Success', 'strict-admin-auto-logout' ),
+				'description' => sprintf( __( 'Username changed (%1$s → %2$s)', 'strict-admin-auto-logout-security-guard' ), $old_login, $new_login ),
+				'result'      => __( 'Success', 'strict-admin-auto-logout-security-guard' ),
 			)
 		);
 
@@ -260,8 +260,8 @@ class SAALSG_Username_Manager {
 				'user_id'     => $actor ? $actor->ID : 0,
 				'user_label'  => $actor && $actor->ID ? $actor->user_login : 'unknown',
 				/* translators: %s: reason the change was blocked. */
-				'description' => sprintf( __( 'Username change blocked — %s', 'strict-admin-auto-logout' ), $reason ),
-				'result'      => __( 'Blocked', 'strict-admin-auto-logout' ),
+				'description' => sprintf( __( 'Username change blocked — %s', 'strict-admin-auto-logout-security-guard' ), $reason ),
+				'result'      => __( 'Blocked', 'strict-admin-auto-logout-security-guard' ),
 			)
 		);
 	}
