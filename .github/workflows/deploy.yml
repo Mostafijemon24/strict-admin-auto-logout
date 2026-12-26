@@ -1,0 +1,47 @@
+name: Deploy to WordPress.org
+
+# Run by hand: Actions > Deploy to WordPress.org > Run workflow.
+# Needs two repository secrets: SVN_USERNAME and SVN_PASSWORD.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Test only (nothing is published)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency: wporg-deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that all version numbers match
+        run: |
+          stable=$(sed -n 's/^Stable tag:[[:space:]]*//p' readme.txt | tr -d '\r')
+          header=$(sed -n 's/^ \* Version:[[:space:]]*//p' strict-admin-auto-logout.php | tr -d '\r')
+          const=$(sed -n "s/.*define( 'SAALSG_VERSION', '\(.*\)' );.*/\1/p" strict-admin-auto-logout.php)
+          echo "readme=$stable header=$header constant=$const"
+          test -n "$stable" && test "$stable" = "$header" && test "$stable" = "$const"
+          echo "VERSION=$stable" >> "$GITHUB_ENV"
+
+      - name: Build the release files
+        run: |
+          bash bin/build-zip.sh "$RUNNER_TEMP/dist"
+          unzip -q "$RUNNER_TEMP/dist/strict-admin-auto-logout-security-guard.zip" -d build
+
+      - name: Publish to WordPress.org SVN
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
+        with:
+          dry-run: ${{ inputs.dry_run }}
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: strict-admin-auto-logout-security-guard
+          BUILD_DIR: build/strict-admin-auto-logout-security-guard
+          ASSETS_DIR: .wordpress-org
