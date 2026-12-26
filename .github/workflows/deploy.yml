@@ -1,7 +1,7 @@
 name: Deploy to WordPress.org
 
 # Run by hand: Actions > Deploy to WordPress.org > Run workflow.
-# Needs two repository secrets: SVN_USERNAME and SVN_PASSWORD.
+# Needs SVN_USERNAME and SVN_PASSWORD in the "Wordpress" environment.
 on:
   workflow_dispatch:
     inputs:
@@ -18,6 +18,7 @@ concurrency: wporg-deploy
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment: Wordpress # holds the SVN secrets
     steps:
       - uses: actions/checkout@v4
 
